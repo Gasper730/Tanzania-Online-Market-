@@ -2,136 +2,340 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOM | Tanzania Online Market</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f6f9;color:#172033}
-header{background:#063b32;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#ffc928}
-nav a{color:white;text-decoration:none;margin-left:12px;font-size:14px}
-.hero{background:linear-gradient(120deg,#063b32,#087d61);color:white;text-align:center;padding:45px 15px}
-.hero h1{font-size:29px;margin-bottom:12px}
-.hero p{margin-bottom:22px}
-.search{width:90%;max-width:550px;padding:15px;border:0;border-radius:8px;font-size:16px}
-.container{padding:25px 5%;max-width:1200px;margin:auto}
-h2{margin-bottom:17px;font-size:22px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
-.category{background:white;padding:18px 5px;text-align:center;border-radius:10px;cursor:pointer;font-weight:bold;border:1px solid #e5e9ee}
-.category:hover{background:#e4f5ed}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #00000010}
-.product img{width:100%;height:145px;object-fit:cover}
-.details{padding:12px}
-.details h3{font-size:15px;margin-bottom:8px}
-.price{color:#087d61;font-weight:bold;font-size:17px;margin-bottom:8px}
-.location{font-size:12px;color:#667085;margin-bottom:10px}
-.badge{font-size:11px;background:#e4f5ed;color:#087d61;padding:5px 8px;border-radius:5px}
-.whatsapp{display:block;text-align:center;background:#159b55;color:white;text-decoration:none;padding:10px;border-radius:6px;font-size:13px;margin-top:12px}
-.sell{background:#063b32;color:white;text-align:center;padding:30px 15px;margin-top:30px;border-radius:12px}
-.sell a{display:inline-block;background:#ffc928;color:#063b32;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:15px}
-footer{text-align:center;padding:25px;color:#667085;font-size:13px}
-@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(6,1fr)}.product img{height:180px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanzania Online Market | TOM</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
+    header{background:#073b32;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    header h2{margin:0}
+    nav a{color:white;margin:0 8px;text-decoration:none}
+    main{max-width:1050px;margin:auto;padding:20px}
+    .hero{background:#075747;color:white;padding:35px 20px;border-radius:12px;text-align:center}
+    .panel{background:white;padding:20px;border-radius:10px;margin:18px 0;box-shadow:0 2px 8px #0001}
+    input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+    button{background:#087b5d;color:white;border:0;cursor:pointer;font-weight:bold}
+    button:hover{background:#065d47}
+    .secondary{background:#555}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .product{background:white;padding:12px;border-radius:10px;box-shadow:0 2px 8px #0001}
+    .product img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+    .hidden{display:none}
+    .muted{color:#666;font-size:14px}
+    footer{text-align:center;padding:25px;background:#073b32;color:white;margin-top:30px}
+  </style>
 </head>
 <body>
 
 <header>
-<div class="logo">TOM<span>.</span> MARKET</div>
-<nav>
-<a href="#home">Nyumbani</a>
-<a href="#products">Bidhaa</a>
-<a href="#sell">Uza bidhaa</a>
-</nav>
+  <h2>TOM. MARKET</h2>
+  <nav>
+    <a href="#home">Nyumbani</a>
+    <a href="#products">Bidhaa</a>
+    <a href="#account">Akaunti</a>
+    <a href="#sell">Uza bidhaa</a>
+  </nav>
 </header>
 
-<section class="hero" id="home">
-<h1>Karibu Tanzania Online Market</h1>
-<p>Nunua • Uza • Ungana kote Tanzania</p>
-<input class="search" id="search" type="search" placeholder="Tafuta simu, magari, nguo..." oninput="filterProducts()">
-</section>
+<main>
+  <section class="hero" id="home">
+    <h1>Karibu Tanzania Online Market</h1>
+    <p>Nunua • Uza • Ungana</p>
+    <p>Jukwaa la kununua na kuuza bidhaa Tanzania nzima.</p>
+    <input id="search" placeholder="Tafuta bidhaa unayotaka..." oninput="showProducts()">
+  </section>
 
-<main class="container">
-<h2>Makundi ya Bidhaa</h2>
-<div class="categories">
-<div class="category" onclick="filterCategory('Simu')">📱<br>Simu</div>
-<div class="category" onclick="filterCategory('Kompyuta')">💻<br>Kompyuta</div>
-<div class="category" onclick="filterCategory('Magari')">🚗<br>Magari</div>
-<div class="category" onclick="filterCategory('Elektroniki')">📺<br>Elektroniki</div>
-<div class="category" onclick="filterCategory('Samani')">🛋️<br>Samani</div>
-<div class="category" onclick="filterCategory('Mavazi')">👕<br>Mavazi</div>
-</div>
+  <section class="panel" id="account">
+    <h2>Akaunti yako</h2>
+    <div id="authForms">
+      <h3>Jisajili</h3>
+      <input id="fullName" placeholder="Jina lako kamili">
+      <input id="phone" placeholder="Namba ya simu, mfano 07XXXXXXXX">
+      <input id="email" type="email" placeholder="Email yako">
+      <input id="password" type="password" placeholder="Tengeneza password">
+      <select id="role">
+        <option value="buyer">Buyer - Mnunuzi</option>
+        <option value="seller">Seller - Muuzaji</option>
+      </select>
+      <button onclick="signUp()">Fungua akaunti</button>
 
-<h2 id="products">Bidhaa Zinazopatikana</h2>
-<div class="products" id="productList">
+      <hr>
+      <h3>Ingia kwenye akaunti</h3>
+      <input id="loginEmail" type="email" placeholder="Email yako">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button onclick="signIn()">Ingia</button>
+    </div>
 
-<div class="product" data-category="Simu">
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Simu">
-<div class="details"><span class="badge">Used</span><h3>Samsung Galaxy S22 Ultra</h3><p class="price">TSh 650,000</p><p class="location">📍 Dar es Salaam</p><a class="whatsapp" href="https://wa.me/255700000000" target="_blank">WhatsApp muuzaji</a></div>
-</div>
+    <div id="userArea" class="hidden">
+      <p id="welcome"></p>
+      <button class="secondary" onclick="signOut()">Toka kwenye akaunti</button>
+    </div>
+    <p id="authMessage" class="muted"></p>
+  </section>
 
-<div class="product" data-category="Kompyuta">
-<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
-<div class="details"><span class="badge">Used</span><h3>Laptop HP Core i5</h3><p class="price">TSh 850,000</p><p class="location">📍 Arusha</p><a class="whatsapp" href="https://wa.me/255700000000" target="_blank">WhatsApp muuzaji</a></div>
-</div>
+  <section class="panel hidden" id="sell">
+    <h2>Weka bidhaa yako sokoni</h2>
+    <input id="productTitle" placeholder="Jina la bidhaa">
+    <textarea id="description" placeholder="Maelezo ya bidhaa"></textarea>
+    <input id="price" type="number" placeholder="Bei kwa TSh">
+    <input id="location" placeholder="Mahali ulipo, mfano Dar es Salaam">
+    <select id="category">
+      <option value="">Chagua kundi la bidhaa</option>
+    </select>
+    <select id="condition">
+      <option value="Mpya">Mpya</option>
+      <option value="Used">Used - Iliyotumika</option>
+    </select>
+    <label>Picha ya bidhaa</label>
+    <input id="productImage" type="file" accept="image/*">
+    <button onclick="addProduct()">Weka bidhaa sokoni</button>
+    <p id="productMessage" class="muted"></p>
+  </section>
 
-<div class="product" data-category="Elektroniki">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
-<div class="details"><span class="badge">Mpya</span><h3>Headphones</h3><p class="price">TSh 85,000</p><p class="location">📍 Dodoma</p><a class="whatsapp" href="https://wa.me/255700000000" target="_blank">WhatsApp muuzaji</a></div>
-</div>
-
-<div class="product" data-category="Magari">
-<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500" alt="Gari">
-<div class="details"><span class="badge">Used</span><h3>Gari la biashara</h3><p class="price">TSh 15,000,000</p><p class="location">📍 Mwanza</p><a class="whatsapp" href="https://wa.me/255700000000" target="_blank">WhatsApp muuzaji</a></div>
-</div>
-
-<div class="product" data-category="Samani">
-<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Sofa">
-<div class="details"><span class="badge">Used</span><h3>Sofa ya kisasa</h3><p class="price">TSh 450,000</p><p class="location">📍 Mbeya</p><a class="whatsapp" href="https://wa.me/255700000000" target="_blank">WhatsApp muuzaji</a></div>
-</div>
-
-<div class="product" data-category="Mavazi">
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="Nguo">
-<div class="details"><span class="badge">Mpya</span><h3>T-shirt</h3><p class="price">TSh 35,000</p><p class="location">📍 Dar es Salaam</p><a class="whatsapp" href="https://wa.me/255700000000" target="_blank">WhatsApp muuzaji</a></div>
-</div>
-
-</div>
-<p id="noResults" style="display:none;text-align:center;padding:25px">Hakuna bidhaa iliyopatikana.</p>
-
-<section class="sell" id="sell">
-<h2>Una bidhaa ya kuuza?</h2>
-<p>Jiunge na TOM na wafikie wanunuzi kote Tanzania.</p>
-<a href="https://wa.me/255700000000" target="_blank">Wasiliana nasi</a>
-</section>
+  <section id="products">
+    <h2>Bidhaa zilizopo sokoni</h2>
+    <div class="products" id="productList">
+      <p>Inapakia bidhaa...</p>
+    </div>
+  </section>
 </main>
 
 <footer>
-<p>© 2026 Tanzania Online Market (TOM)</p>
-<p>Nunua • Uza • Ungana</p>
+  <h3>Tanzania Online Market (TOM)</h3>
+  <p>Nunua • Uza • Ungana</p>
+  <p>© 2026 TOM Marketplace</p>
 </footer>
 
 <script>
-function filterProducts(){
-const q=document.getElementById('search').value.toLowerCase();
-showProducts(p=>p.innerText.toLowerCase().includes(q));
-}
-function filterCategory(category){
-document.getElementById('search').value='';
-showProducts(p=>p.dataset.category===category);
-document.getElementById('products').scrollIntoView({behavior:'smooth'});
-}
-function showProducts(test){
-let count=0;
-document.querySelectorAll('.product').forEach(p=>{
-const visible=test(p);
-p.style.display=visible?'block':'none';
-if(visible)count++;
-});
-document.getElementById('noResults').style.display=count?'none':'block';
-}
+  // WEKA TAARIFA ZAKO ZA SUPABASE HAPA
+  const SUPABASE_URL = "
+https://czbuznadrapmgpfashzd.supabase.co/rest/v1/";
+  const SUPABASE_KEY = "sb_publishable_3UGil6N-G1Fp8fe5juUzMQ_TGfW12wF";
+
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let currentUser = null;
+
+  async function signUp() {
+    const full_name = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+    const msg = document.getElementById("authMessage");
+
+    if (!full_name || !phone || !email || !password) {
+      msg.textContent = "Tafadhali jaza sehemu zote.";
+      return;
+    }
+
+    msg.textContent = "Inafungua akaunti...";
+
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name, phone, role }
+      }
+    });
+
+    if (error) {
+      msg.textContent = error.message;
+      return;
+    }
+
+    msg.textContent = data.session
+      ? "Akaunti imefunguliwa kikamilifu!"
+      : "Usajili umefanikiwa. Angalia email yako kuthibitisha akaunti.";
+  }
+
+  async function signIn() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const msg = document.getElementById("authMessage");
+
+    msg.textContent = "Inaingia...";
+
+    const { error } = await db.auth.signInWithPassword({
+      email, password
+    });
+
+    if (error) {
+      msg.textContent = error.message;
+    } else {
+      msg.textContent = "Umeingia kikamilifu!";
+      await loadUser();
+    }
+  }
+
+  async function signOut() {
+    await db.auth.signOut();
+    currentUser = null;
+    await loadUser();
+  }
+
+  async function loadUser() {
+    const { data } = await db.auth.getUser();
+    currentUser = data.user;
+
+    document.getElementById("authForms").classList.toggle("hidden", !!currentUser);
+    document.getElementById("userArea").classList.toggle("hidden", !currentUser);
+    document.getElementById("sell").classList.toggle("hidden", !currentUser);
+
+    if (currentUser) {
+      const name = currentUser.user_metadata?.full_name || currentUser.email;
+      document.getElementById("welcome").textContent = "Karibu, " + name;
+    }
+  }
+
+  async function loadCategories() {
+    const { data, error } = await db.from("categories").select("*").order("name");
+
+    if (error) {
+      console.error(error.message);
+      return;
+    }
+
+    const select = document.getElementById("category");
+    data.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = item.name;
+      select.appendChild(option);
+    });
+  }
+
+  async function addProduct() {
+    const msg = document.getElementById("productMessage");
+
+    if (!currentUser) {
+      msg.textContent = "Ingia kwanza kwenye akaunti yako.";
+      return;
+    }
+
+    const title = document.getElementById("productTitle").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const price = Number(document.getElementById("price").value);
+    const location = document.getElementById("location").value.trim();
+    const category_id = document.getElementById("category").value;
+    const condition = document.getElementById("condition").value;
+    const file = document.getElementById("productImage").files[0];
+
+    if (!title || !price || price <= 0 || !location || !category_id || !file) {
+      msg.textContent = "Jaza taarifa zote na chagua picha.";
+      return;
+    }
+
+    msg.textContent = "Inapakia picha...";
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
+
+    const { error: uploadError } = await db.storage
+      .from("product-images")
+      .upload(filePath, file);
+
+    if (uploadError) {
+      msg.textContent = "Picha haikupakiwa: " + uploadError.message;
+      return;
+    }
+
+    const { data: imageData } = db.storage
+      .from("product-images")
+      .getPublicUrl(filePath);
+
+    msg.textContent = "Inahifadhi bidhaa...";
+
+    const { error } = await db.from("products").insert({
+      seller_id: currentUser.id,
+      category_id,
+      title,
+      description,
+      price,
+      location,
+      condition,
+      image_url: imageData.publicUrl,
+      status: "active"
+    });
+
+    if (error) {
+      msg.textContent = "Bidhaa haijahifadhiwa: " + error.message;
+      return;
+    }
+
+    msg.textContent = "Bidhaa yako imewekwa sokoni!";
+    document.getElementById("productTitle").value = "";
+    document.getElementById("description").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("productImage").value = "";
+
+    showProducts();
+  }
+
+  async function showProducts() {
+    const list = document.getElementById("productList");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const { data, error } = await db.from("products")
+      .select("*")
+      .eq("status", "active")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      list.textContent = "Imeshindwa kupakia bidhaa: " + error.message;
+      return;
+    }
+
+    list.innerHTML = "";
+    const filtered = data.filter(p =>
+      (p.title || "").toLowerCase().includes(search) ||
+      (p.location || "").toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) {
+      list.textContent = "Hakuna bidhaa zilizopatikana kwa sasa.";
+      return;
+    }
+
+    filtered.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const img = document.createElement("img");
+      img.src = p.image_url || "";
+      img.alt = p.title;
+
+      const title = document.createElement("h3");
+      title.textContent = p.title;
+
+      const price = document.createElement("p");
+      price.textContent = "TSh " + Number(p.price).toLocaleString("en-US");
+
+      const location = document.createElement("p");
+      location.textContent = "Mahali: " + p.location;
+
+      const condition = document.createElement("p");
+      condition.textContent = "Hali: " + p.condition;
+
+      card.append(img, title, price, location, condition);
+      list.appendChild(card);
+    });
+  }
+
+  async function startApp() {
+    await loadUser();
+    await loadCategories();
+    await showProducts();
+
+    db.auth.onAuthStateChange(() => {
+      loadUser();
+    });
+  }
+
+  startApp();
 </script>
 </body>
 </html>
-
