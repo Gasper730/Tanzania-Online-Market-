@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOM | Tanzania Online Market</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fa;color:#172033}
+header{background:#10233d;color:white;padding:18px 5%}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:26px;font-weight:bold;color:#22d3a1}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{background:linear-gradient(120deg,#10233d,#087b70);padding:65px 6%;text-align:center;color:white}
+.hero h1{font-size:34px;margin-bottom:15px}
+.hero p{margin-bottom:25px;color:#e0eeee}
+.search{max-width:650px;margin:auto;display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px}
+button{background:#18b98c;color:white;border:0;padding:13px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
+section{padding:35px 5%}
+h2{margin-bottom:22px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.category{background:white;padding:22px 10px;text-align:center;border-radius:10px;cursor:pointer;border:1px solid #eee}
+.category:hover{border-color:#18b98c}
+.category div{font-size:30px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000010}
+.card img{width:100%;height:170px;object-fit:cover}
+.info{padding:15px}
+.info h3{font-size:16px;margin-bottom:10px}
+.price{color:#07966c;font-size:19px;font-weight:bold;margin:12px 0}
+.info small{color:#777}
+.sell{background:#e5f8f1;text-align:center;padding:45px 5%}
+.sell p{margin:15px 0}
+footer{background:#10233d;color:white;text-align:center;padding:30px}
+@media(max-width:600px){
+.hero h1{font-size:27px}
+.search{flex-direction:column}
+nav{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">TOM <span>MARKET</span></div>
+<div>
+<a href="#home">Nyumbani</a>
+<a href="#categories">Bidhaa</a>
+<a href="#sell">Uza</a>
+</div>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Karibu Tanzania Online Market</h1>
+<p>Soko lako la mtandaoni. Nunua na uza bidhaa mpya na zilizotumika Tanzania nzima.</p>
+<div class="search">
+<input id="search" placeholder="Unatafuta bidhaa gani?">
+<button onclick="showProducts()">Tafuta</button>
+</div>
+</div>
+
+<section id="categories">
+<h2>Nunua kwa aina ya bidhaa</h2>
+<div class="categories">
+<div class="category" onclick="filter('Simu')"><div>📱</div>Simu</div>
+<div class="category" onclick="filter('Kompyuta')"><div>💻</div>Kompyuta</div>
+<div class="category" onclick="filter('Magari')"><div>🚗</div>Magari</div>
+<div class="category" onclick="filter('Elektroniki')"><div>🎧</div>Elektroniki</div>
+<div class="category" onclick="filter('Samani')"><div>🛋️</div>Samani</div>
+<div class="category" onclick="filter('Mavazi')"><div>👕</div>Mavazi</div>
+</div>
+</section>
+
+<section id="products">
+<h2>Bidhaa zinazopatikana</h2>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="sell" id="sell">
+<h2>Una bidhaa ya kuuza?</h2>
+<p>Jiunge na TOM na uwafikie wanunuzi kote Tanzania.</p>
+<button onclick="alert('Usajili wa wauzaji utaongezwa hivi karibuni!')">Anza Kuuza</button>
+</section>
+
+<footer>
+<h2>TOM - Tanzania Online Market</h2>
+<p>Nunua • Uza • Ungana</p>
+<p>© 2026 Tanzania Online Market</p>
+</footer>
+
+<script>
+const products=[
+{name:"Samsung Galaxy S22 Ultra",category:"Simu",price:650000,image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"},
+{name:"Laptop",category:"Kompyuta",price:850000,image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+{name:"Headphones",category:"Elektroniki",price:85000,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{name:"Gari",category:"Magari",price:15000000,image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500"},
+{name:"Sofa",category:"Samani",price:450000,image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"},
+{name:"Mavazi",category:"Mavazi",price:35000,image:"https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=500"}
+];
+let active="Zote";
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let result=products.filter(p=>(active==="Zote"||p.category===active)&&p.name.toLowerCase().includes(q));
+document.getElementById("grid").innerHTML=result.map(p=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<div class="info">
+<h3>${p.name}</h3>
+<small>${p.category}</small>
+<div class="price">TSh ${p.price.toLocaleString("en-US")}</div>
+<button onclick="alert('Maelezo ya bidhaa yataongezwa hivi karibuni.')">Angalia bidhaa</button>
+</div>
+</div>`).join("")||"<p>Hakuna bidhaa zilizopatikana.</p>";
+}
+function filter(c){
+active=c;
+document.getElementById("search").value="";
+showProducts();
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+showProducts();
+</script>
+</body>
+</html>
