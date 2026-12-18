@@ -61,7 +61,11 @@
       </select>
       <button onclick="signUp()">Fungua akaunti</button>
 
-      <hr>
+    <div id="otpSection" class="hidden">
+  <h3>Thibitisha akaunti yako</h3>
+  <input id="otpCode" type="text" placeholder="Ingiza code ya OTP">
+  <button onclick="verifyEmailOtp()">Thibitisha OTP</button>
+</div>  <hr>
       <h3>Ingia kwenye akaunti</h3>
       <input id="loginEmail" type="email" placeholder="Email yako">
       <input id="loginPassword" type="password" placeholder="Password">
