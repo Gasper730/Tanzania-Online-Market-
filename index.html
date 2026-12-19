@@ -152,8 +152,35 @@
     msg.textContent = data.session
       ? "Akaunti imefunguliwa kikamilifu!"
       : "Usajili umefanikiwa. Angalia email yako kuthibitisha akaunti.";
+if (!data.session) {
+  document.getElementById("otpSection").classList.remove("hidden");
+} 
+  }
+async function verifyEmailOtp() {
+  const email = document.getElementById("email").value.trim();
+  const token = document.getElementById("otpCode").value.trim();
+  const msg = document.getElementById("authMessage");
+
+  if (!token) {
+    msg.textContent = "Tafadhali ingiza OTP.";
+    return;
   }
 
+  const { error } = await db.auth.verifyOtp({
+    email,
+    token,
+    type: "signup"
+  });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  msg.textContent = "Email imethibitishwa kikamilifu!";
+  document.getElementById("otpSection").classList.add("hidden");
+  await loadUser();
+}
   async function signIn() {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
