@@ -370,7 +370,7 @@ async function verifyEmailOtp() {
     const list = document.getElementById("productList");
    const search = document.getElementById("searchInput").value.toLowerCase(); 
     const { data, error } = await db.from("products")
-      .select("*, categories(name)")
+     .select("*, categories(name), profiles!products_seller_id_fkey(full_name, phone)")
       .eq("status", "active")
       .order("created_at", { ascending: false });
 
@@ -455,6 +455,14 @@ card.onclick = () => openProduct(p);
 
       <p><b>Mahali:</b> ${p.location}</p>
       <p><b>Hali:</b> ${p.condition}</p>
+      ${p.profiles?.phone ? `
+  <p><b>Muuzaji:</b> ${p.profiles.full_name || 'Muuzaji'}</p>
+  <a href="https://wa.me/${String(p.profiles.phone).replace(/\D/g, '').replace(/^0/, '255')}?text=${encodeURIComponent('Habari, nimevutiwa na bidhaa: ' + p.title)}"
+     target="_blank"
+     style="display:block;background:#25D366;color:white;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;">
+    Wasiliana na Muuzaji WhatsApp
+  </a>
+` : '<p>Muuzaji hajaweka namba ya simu.</p>'}
 
       <hr>
 
