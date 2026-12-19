@@ -302,7 +302,7 @@ async function verifyEmailOtp() {
       description,
       price,
       location,
-      condition,
+     condition: document.getElementById("condition").value.toLowerCase(),
       image_url: imageData.publicUrl,
       status: "active"
     });
