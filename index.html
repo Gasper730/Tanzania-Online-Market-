@@ -132,6 +132,18 @@
   <section id="products">
     
     <h2>Bidhaa zilizopo sokoni</h2>
+   <select id="categoryFilter"
+  onchange="showProducts()"
+  style="width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;margin-bottom:15px;font-size:16px;">
+
+  <option value="">Makundi yote ya bidhaa</option>
+  <option value="Simu">Simu</option>
+  <option value="Electronics">Electronics</option>
+  <option value="Magari">Magari</option>
+  <option value="Nguo">Nguo</option>
+  <option value="Samani">Samani</option>
+  <option value="Viatu">Viatu</option>
+</select> 
     <div class="products" id="productList">
       <p>Inapakia bidhaa...</p>
     </div>
@@ -357,7 +369,7 @@ async function verifyEmailOtp() {
     const list = document.getElementById("productList");
    const search = document.getElementById("searchInput").value.toLowerCase(); 
     const { data, error } = await db.from("products")
-      .select("*")
+      .select("*, categories(name)")
       .eq("status", "active")
       .order("created_at", { ascending: false });
 
@@ -367,10 +379,18 @@ async function verifyEmailOtp() {
     }
 
     list.innerHTML = "";
-    const filtered = data.filter(p =>
-      (p.title || "").toLowerCase().includes(search) ||
-      (p.location || "").toLowerCase().includes(search)
-    );
+  const filtered = data.filter(p => {
+  const matchesSearch =
+    (p.title || "").toLowerCase().includes(search) ||
+    (p.location || "").toLowerCase().includes(search);
+
+  const selectedCategory = document.getElementById("categoryFilter").value;
+const matchesCategory =
+  !selectedCategory ||
+  (p.categories?.name || "").toLowerCase() === selectedCategory.toLowerCase();
+
+  return matchesSearch && matchesCategory;
+}); 
 
     if (filtered.length === 0) {
       list.textContent = "Hakuna bidhaa zilizopatikana kwa sasa.";
