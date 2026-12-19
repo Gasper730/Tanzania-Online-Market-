@@ -181,6 +181,22 @@ async function verifyEmailOtp() {
   document.getElementById("otpSection").classList.add("hidden");
   await loadUser();
 }
+  async function resendEmailOtp() {
+  const email = document.getElementById("email").value.trim();
+  const msg = document.getElementById("authMessage");
+
+  const { error } = await db.auth.resend({
+    type: "signup",
+    email: email
+  });
+
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+
+  msg.textContent = "OTP mpya imetumwa kwenye email yako.";
+}
   async function signIn() {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
