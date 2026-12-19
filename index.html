@@ -400,7 +400,8 @@ const matchesCategory =
     filtered.forEach(p => {
       const card = document.createElement("div");
       card.className = "product";
-
+card.style.cursor = "pointer";
+card.onclick = () => openProduct(p);
       const img = document.createElement("img");
       img.src = p.image_url || "";
       img.alt = p.title;
@@ -433,6 +434,15 @@ const matchesCategory =
   }
 
   startApp();
+  function openProduct(p) {
+  alert(
+    "Jina: " + p.title +
+    "\nBei: TSh " + Number(p.price).toLocaleString("en-US") +
+    "\nMaelezo: " + p.description +
+    "\nMahali: " + p.location +
+    "\nHali: " + p.condition
+  );
+}
 </script>
 </body>
 </html>
