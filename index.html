@@ -439,7 +439,7 @@ card.onclick = () => openProduct(p);
   const details = document.getElementById("productDetails");
 
   details.innerHTML = `
-    <button onclick="document.getElementById('productDetails').classList.add('hidden'); document.getElementById('products').classList.remove('hidden');">
+    <button onclick="document.getElementById('productDetails').classList.add('hidden'); document.getElementById('productList').classList.remove('hidden');">
       ← Rudi sokoni
     </button>
 
@@ -463,8 +463,8 @@ card.onclick = () => openProduct(p);
     </div>
   `;
 
- document.getElementById("productList").classList.add("hidden");
- document.getElementById("productList").classList.remove("hidden");
+document.getElementById("productList").classList.add("hidden");
+details.classList.remove("hidden");
 }
 </script>
 </body>
