@@ -144,6 +144,7 @@
   <option value="Samani">Samani</option>
   <option value="Viatu">Viatu</option>
 </select> 
+ <div id="productDetails" class="hidden"></div>   
     <div class="products" id="productList">
       <p>Inapakia bidhaa...</p>
     </div>
@@ -435,13 +436,35 @@ card.onclick = () => openProduct(p);
 
   startApp();
   function openProduct(p) {
-  alert(
-    "Jina: " + p.title +
-    "\nBei: TSh " + Number(p.price).toLocaleString("en-US") +
-    "\nMaelezo: " + p.description +
-    "\nMahali: " + p.location +
-    "\nHali: " + p.condition
-  );
+  const details = document.getElementById("productDetails");
+
+  details.innerHTML = `
+    <button onclick="document.getElementById('productDetails').classList.add('hidden'); document.getElementById('products').classList.remove('hidden');">
+      ← Rudi sokoni
+    </button>
+
+    <div style="background:white;padding:15px;border-radius:12px;margin-top:15px;">
+      <img src="${p.image_url || ''}"
+        style="width:100%;max-height:400px;object-fit:contain;background:#f5f5f5;border-radius:10px;">
+
+      <h2>${p.title}</h2>
+
+      <h2 style="color:#087b45;">
+        TSh ${Number(p.price).toLocaleString("en-US")}
+      </h2>
+
+      <p><b>Mahali:</b> ${p.location}</p>
+      <p><b>Hali:</b> ${p.condition}</p>
+
+      <hr>
+
+      <h3>Maelezo ya bidhaa</h3>
+      <p>${p.description || 'Hakuna maelezo yaliyowekwa.'}</p>
+    </div>
+  `;
+
+  document.getElementById("products").classList.add("hidden");
+  details.classList.remove("hidden");
 }
 </script>
 </body>
