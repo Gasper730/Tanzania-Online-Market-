@@ -358,10 +358,10 @@ async function editMyProduct(productId) {
     .eq("id", productId)
     .eq("seller_id", currentUser.id)
     .single();
-
-  if (error || !product) {
-    alert("Imeshindikana kupata bidhaa.");
+if (error || !product) {
+    alert("Tatizo: " + (error?.message || "Bidhaa haijapatikana"));
     return;
+}
   }
 
   document.getElementById("editProductForm").style.display = "block";
