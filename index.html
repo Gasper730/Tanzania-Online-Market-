@@ -435,8 +435,16 @@ card.onclick = () => openProduct(p);
   }
 
   startApp();
-  function openProduct(p) {
+ async function openProduct(p) {
   const details = document.getElementById("productDetails");
+   const { data: sellerData, error: sellerError } = await db.rpc(
+  "get_seller_contact",
+  { seller_uuid: p.seller_id }
+);
+
+const seller = !sellerError && sellerData?.length
+  ? sellerData[0]
+  : null;
 
   details.innerHTML = `
     <button onclick="document.getElementById('productDetails').classList.add('hidden'); document.getElementById('productList').classList.remove('hidden');">
@@ -455,6 +463,14 @@ card.onclick = () => openProduct(p);
 
       <p><b>Mahali:</b> ${p.location}</p>
       <p><b>Hali:</b> ${p.condition}</p>
+     ${seller?.phone ? `
+  <p><b>Muuzaji:</b> ${seller.full_name || 'Muuzaji'}</p>
+  <a href="https://wa.me/${String(seller.phone).replace(/\D/g, '').replace(/^0/, '255')}?text=${encodeURIComponent('Habari, nimevutiwa na bidhaa: ' + p.title)}"
+     target="_blank"
+     style="display:block;background:#25D366;color:white;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;">
+    Wasiliana na Muuzaji WhatsApp
+  </a>
+` : '<p>Muuzaji hajaweka namba ya simu.</p>'} 
      
       <hr>
 
