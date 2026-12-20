@@ -390,37 +390,8 @@ async function editMyProduct(productId) {
   `;
 }
 
-  const newTitle = prompt("Jina la bidhaa:", product.title);
-  if (newTitle === null) return;
+ 
 
-  const newPrice = prompt("Bei mpya:", product.price);
-  if (newPrice === null) return;
-
-  const newLocation = prompt("Mahali:", product.location);
-  if (newLocation === null) return;
-
-  const newDescription = prompt("Maelezo:", product.description || "");
-  if (newDescription === null) return;
-
-  const { error: updateError } = await db
-    .from("products")
-    .update({
-      title: newTitle.trim(),
-      price: Number(newPrice),
-      location: newLocation.trim(),
-      description: newDescription.trim()
-    })
-    .eq("id", productId)
-    .eq("seller_id", currentUser.id);
-
-  if (updateError) {
-    alert("Tatizo: " + updateError.message);
-    return;
-  }
-
-  alert("Bidhaa imehaririwa kikamilifu!");
-  await loadMyProducts();
-}
 async function saveProductChanges(productId) {
   const title = document.getElementById("editTitle").value.trim();
   const price = Number(document.getElementById("editPrice").value);
@@ -642,7 +613,7 @@ const seller = !sellerError && sellerData?.length
 ` : '<p>Muuzaji hajaweka namba ya simu.</p>'} 
      
       <hr>
-
+ 
       <h3>Maelezo ya bidhaa</h3>
       <p>${p.description || 'Hakuna maelezo yaliyowekwa.'}</p>
     </div>
