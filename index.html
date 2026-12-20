@@ -351,6 +351,7 @@ async function loadMyProducts() {
   });
 }
 async function editMyProduct(productId) {
+  alert("Kitufe cha Hariri kimefanya kazi!");
   const { data: product, error } = await db
     .from("products")
     .select("*")
