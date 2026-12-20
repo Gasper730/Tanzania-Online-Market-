@@ -454,21 +454,7 @@ async function saveProductChanges(productId) {
   await showProducts();
 }
 
-  const { error } = await db
-    .from("products")
-    .update({ title, price, location, description })
-    .eq("id", productId)
-    .eq("seller_id", currentUser.id);
 
-  if (error) {
-    alert("Tatizo: " + error.message);
-    return;
-  }
-
-  alert("Bidhaa imehaririwa kikamilifu!");
-  document.getElementById("editProductForm").style.display = "none";
-  await loadMyProducts();
-}
 
  async function deleteMyProduct(productId) {
   const confirmDelete = confirm("Una uhakika unataka kufuta bidhaa hii?");
