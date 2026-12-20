@@ -530,30 +530,44 @@ async function saveProductChanges(productId) {
     const location = document.getElementById("location").value.trim();
     const category_id = document.getElementById("category").value;
     const condition = document.getElementById("condition").value;
-    const file = document.getElementById("productImage").files[0];
+ const files = Array.from(document.getElementById("productImage").files);
 
-    if (!title || !price || price <= 0 || !location || !category_id || !file) {
-      msg.textContent = "Jaza taarifa zote na chagua picha.";
-      return;
-    }
+  if (!title || !price || price <= 0 || !location || !category_id || files.length === 0) {
+  msg.textContent = "Jaza taarifa zote na chagua angalau picha moja.";
+  return;
+}
 
-    msg.textContent = "Inapakia picha...";
+if (files.length > 5) {
+  msg.textContent = "Unaweza kuweka picha zisizozidi 5.";
+  return;
+}
 
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
+msg.textContent = "Inapakia picha...";
 
-    const { error: uploadError } = await db.storage
-      .from("product-images")
-      .upload(filePath, file);
+const imageUrls = [];
 
-    if (uploadError) {
-      msg.textContent = "Picha haikupakiwa: " + uploadError.message;
-      return;
-    }
+for (let i = 0; i < files.length; i++) {
+  const file = files[i];
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = currentUser.id + "/" + Date.now() + "_" + i + "_" + safeName;
 
-    const { data: imageData } = db.storage
-      .from("product-images")
-      .getPublicUrl(filePath);
+  const { error: uploadError } = await db.storage
+    .from("product-images")
+    .upload(filePath, file);
+
+  if (uploadError) {
+    msg.textContent = "Picha haikupakiwa: " + uploadError.message;
+    return;
+  }
+
+  const { data: imageData } = db.storage
+    .from("product-images")
+    .getPublicUrl(filePath);
+
+  imageUrls.push(imageData.publicUrl);
+}
+
+const firstImage = imageUrls[0];
 
     msg.textContent = "Inahifadhi bidhaa...";
 
@@ -565,7 +579,8 @@ async function saveProductChanges(productId) {
       price,
       location,
      condition: document.getElementById("condition").value.toLowerCase(),
-      image_url: imageData.publicUrl,
+     image_url: firstImage,
+image_urls: imageUrls,
       status: "active"
     });
 
