@@ -636,9 +636,14 @@ const matchesCategory =
       card.className = "product";
 card.style.cursor = "pointer";
 card.onclick = () => openProduct(p);
-      const img = document.createElement("img");
-      img.src = p.image_url || "";
-      img.alt = p.title;
+     const img = document.createElement("img");
+img.src = p.image_urls?.[0] || p.image_url || "";
+img.alt = p.title;
+
+const imageCount = document.createElement("p");
+imageCount.textContent = "📷 " + (p.image_urls?.length || 1) + " picha";
+imageCount.style.fontSize = "13px";
+imageCount.style.color = "#666";
 
       const title = document.createElement("h3");
       title.textContent = p.title;
@@ -652,7 +657,7 @@ card.onclick = () => openProduct(p);
       const condition = document.createElement("p");
       condition.textContent = "Hali: " + p.condition;
 
-      card.append(img, title, price, location, condition);
+    card.append(img, imageCount, title, price, location, condition);
       list.appendChild(card);
     });
   }
