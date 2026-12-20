@@ -338,11 +338,63 @@ async function loadMyProducts() {
         style="width:100%;height:150px;object-fit:contain;">
       <h3>${p.title}</h3>
       <p>TSh ${Number(p.price).toLocaleString("en-US")}</p>
-      <p>${p.location}</p>
-    `;
+      item.innerHTML = `
+  <img src="${p.image_url || ''}"
+    style="width:100%;height:150px;object-fit:contain;">
+  <h3>${p.title}</h3>
+  <p>TSh ${Number(p.price).toLocaleString("en-US")}</p>
+  <p>${p.location}</p>
 
+  <button onclick="editMyProduct('${p.id}')">
+    Hariri bidhaa
+  </button>
+`;
     myProducts.appendChild(item);
   });
+}
+async function editMyProduct(productId) {
+  const { data: product, error } = await db
+    .from("products")
+    .select("*")
+    .eq("id", productId)
+    .eq("seller_id", currentUser.id)
+    .single();
+
+  if (error || !product) {
+    alert("Imeshindikana kupata bidhaa.");
+    return;
+  }
+
+  const newTitle = prompt("Jina la bidhaa:", product.title);
+  if (newTitle === null) return;
+
+  const newPrice = prompt("Bei mpya:", product.price);
+  if (newPrice === null) return;
+
+  const newLocation = prompt("Mahali:", product.location);
+  if (newLocation === null) return;
+
+  const newDescription = prompt("Maelezo:", product.description || "");
+  if (newDescription === null) return;
+
+  const { error: updateError } = await db
+    .from("products")
+    .update({
+      title: newTitle.trim(),
+      price: Number(newPrice),
+      location: newLocation.trim(),
+      description: newDescription.trim()
+    })
+    .eq("id", productId)
+    .eq("seller_id", currentUser.id);
+
+  if (updateError) {
+    alert("Tatizo: " + updateError.message);
+    return;
+  }
+
+  alert("Bidhaa imehaririwa kikamilifu!");
+  await loadMyProducts();
 }
   async function loadCategories() {
     const { data, error } = await db.from("categories").select("*").order("name");
