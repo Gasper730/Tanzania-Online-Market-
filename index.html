@@ -105,7 +105,8 @@
 </div>
       <hr>
 <h3>Bidhaa Zangu</h3>
-<div id="myProducts">
+<div id="editProductForm" style="display:none;background:white;padding:15px;border-radius:10px;margin-bottom:15px;"></div>
+      <div id="myProducts">
   <p>Inapakia bidhaa zako...</p>
 </div>
       <button class="secondary" onclick="signOut()">Toka kwenye akaunti</button>
@@ -418,6 +419,32 @@ async function editMyProduct(productId) {
   }
 
   alert("Bidhaa imehaririwa kikamilifu!");
+  await loadMyProducts();
+}
+async function saveProductChanges(productId) {
+  const title = document.getElementById("editTitle").value.trim();
+  const price = Number(document.getElementById("editPrice").value);
+  const location = document.getElementById("editLocation").value.trim();
+  const description = document.getElementById("editDescription").value.trim();
+
+  if (!title || !location || !price || price <= 0) {
+    alert("Tafadhali jaza jina, bei sahihi na mahali.");
+    return;
+  }
+
+  const { error } = await db
+    .from("products")
+    .update({ title, price, location, description })
+    .eq("id", productId)
+    .eq("seller_id", currentUser.id);
+
+  if (error) {
+    alert("Tatizo: " + error.message);
+    return;
+  }
+
+  alert("Bidhaa imehaririwa kikamilifu!");
+  document.getElementById("editProductForm").style.display = "none";
   await loadMyProducts();
 }
   async function loadCategories() {
