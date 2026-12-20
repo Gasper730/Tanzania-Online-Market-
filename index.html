@@ -282,11 +282,16 @@ async function verifyEmailOtp() {
     if (currentUser) {
       const name = currentUser.user_metadata?.full_name || currentUser.email;
       document.getElementById("welcome").textContent = "Karibu, " + name;
-      const { data: profile } = await db
+     const { data: profile, error: profileError } = await db
   .from("profiles")
   .select("full_name, phone, role")
   .eq("id", currentUser.id)
   .single();
+      if (profileError) {
+  document.getElementById("authMessage").textContent =
+    "Tatizo la taarifa: " + profileError.message;
+  return;
+}
 
 document.getElementById("profilePhone").textContent =
   "Simu: " + (profile?.phone || "Haijawekwa");
