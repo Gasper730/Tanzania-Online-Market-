@@ -389,7 +389,7 @@ if (error || !product) {
 
     <label>Maelezo</label>
     <textarea id="editDescription">${product.description || ""}</textarea>
-
+<input type="file" id="editImage" accept="image/*">
     <button onclick="saveProductChanges('${product.id}')">
       Hifadhi mabadiliko
     </button>
@@ -407,11 +407,52 @@ async function saveProductChanges(productId) {
   const price = Number(document.getElementById("editPrice").value);
   const location = document.getElementById("editLocation").value.trim();
   const description = document.getElementById("editDescription").value.trim();
+  const imageFile = document.getElementById("editImage").files[0];
 
   if (!title || !location || !price || price <= 0) {
     alert("Tafadhali jaza jina, bei sahihi na mahali.");
     return;
   }
+
+  let updates = { title, price, location, description };
+
+  if (imageFile) {
+    const extension = imageFile.name.split(".").pop();
+    const fileName = `${currentUser.id}/${Date.now()}.${extension}`;
+
+    const { error: uploadError } = await db.storage
+      .from("product-images")
+      .upload(fileName, imageFile);
+
+    if (uploadError) {
+      alert("Picha haikupakiwa: " + uploadError.message);
+      return;
+    }
+
+    const { data: imageData } = db.storage
+      .from("product-images")
+      .getPublicUrl(fileName);
+
+    updates.image_url = imageData.publicUrl;
+  }
+
+  const { error } = await db
+    .from("products")
+    .update(updates)
+    .eq("id", productId)
+    .eq("seller_id", currentUser.id);
+
+  if (error) {
+    alert("Tatizo: " + error.message);
+    return;
+  }
+
+  alert("Bidhaa imehaririwa kikamilifu!");
+
+  document.getElementById("editProductForm").style.display = "none";
+  await loadMyProducts();
+  await showProducts();
+}
 
   const { error } = await db
     .from("products")
