@@ -103,6 +103,11 @@
   <p id="profilePhone"></p>
   <p id="profileRole"></p>
 </div>
+      <hr>
+<h3>Bidhaa Zangu</h3>
+<div id="myProducts">
+  <p>Inapakia bidhaa zako...</p>
+</div>
       <button class="secondary" onclick="signOut()">Toka kwenye akaunti</button>
     </div>
     <p id="authMessage" class="muted"></p>
@@ -299,9 +304,46 @@ document.getElementById("profilePhone").textContent =
 document.getElementById("profileRole").textContent =
   "Aina ya akaunti: " +
   (profile?.role === "seller" ? "Muuzaji" : "Mnunuzi");
+     await loadMyProducts(); 
     }
   }
 
+async function loadMyProducts() {
+  const myProducts = document.getElementById("myProducts");
+
+  const { data, error } = await db
+    .from("products")
+    .select("*")
+    .eq("seller_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    myProducts.textContent = "Tatizo: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    myProducts.textContent = "Bado hujaweka bidhaa sokoni.";
+    return;
+  }
+
+  myProducts.innerHTML = "";
+
+  data.forEach(p => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    item.innerHTML = `
+      <img src="${p.image_url || ''}"
+        style="width:100%;height:150px;object-fit:contain;">
+      <h3>${p.title}</h3>
+      <p>TSh ${Number(p.price).toLocaleString("en-US")}</p>
+      <p>${p.location}</p>
+    `;
+
+    myProducts.appendChild(item);
+  });
+}
   async function loadCategories() {
     const { data, error } = await db.from("categories").select("*").order("name");
 
