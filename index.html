@@ -370,7 +370,7 @@ async function verifyEmailOtp() {
     const list = document.getElementById("productList");
    const search = document.getElementById("searchInput").value.toLowerCase(); 
     const { data, error } = await db.from("products")
-     .select("*, categories(name), profiles!products_seller_id_fkey(full_name, phone)")
+    .select("*, categories(name)")
       .eq("status", "active")
       .order("created_at", { ascending: false });
 
