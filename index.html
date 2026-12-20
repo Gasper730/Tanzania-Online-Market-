@@ -362,6 +362,33 @@ async function editMyProduct(productId) {
     return;
   }
 
+  document.getElementById("editProductForm").style.display = "block";
+
+  document.getElementById("editProductForm").innerHTML = `
+    <h2>Hariri bidhaa</h2>
+
+    <label>Jina la bidhaa</label>
+    <input id="editTitle" value="${product.title}">
+
+    <label>Bei (TSh)</label>
+    <input id="editPrice" type="number" value="${product.price}">
+
+    <label>Mahali</label>
+    <input id="editLocation" value="${product.location}">
+
+    <label>Maelezo</label>
+    <textarea id="editDescription">${product.description || ""}</textarea>
+
+    <button onclick="saveProductChanges('${product.id}')">
+      Hifadhi mabadiliko
+    </button>
+
+    <button onclick="document.getElementById('editProductForm').style.display='none'">
+      Ghairi
+    </button>
+  `;
+}
+
   const newTitle = prompt("Jina la bidhaa:", product.title);
   if (newTitle === null) return;
 
