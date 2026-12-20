@@ -429,7 +429,7 @@ async function saveProductChanges(productId) {
   await loadMyProducts();
 }
 
-  async function deleteMyProduct(productId) {
+ async function deleteMyProduct(productId) {
   const confirmDelete = confirm("Una uhakika unataka kufuta bidhaa hii?");
 
   if (!confirmDelete) return;
@@ -444,6 +444,12 @@ async function saveProductChanges(productId) {
     alert("Tatizo: " + error.message);
     return;
   }
+
+  alert("Bidhaa imefutwa kikamilifu!");
+
+  await loadMyProducts();
+  await showProducts();
+}
 
     async function changeProductStatus(productId, newStatus) {
   const { error } = await db
