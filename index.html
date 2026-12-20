@@ -342,6 +342,11 @@ async function loadMyProducts() {
   <h3>${p.title}</h3>
   <p>TSh ${Number(p.price).toLocaleString("en-US")}</p>
   <p>${p.location}</p>
+  <p>Hali: ${p.status === "sold" ? "Imeuzwa" : p.status === "hidden" ? "Imefichwa" : "Inapatikana"}</p>
+
+<button onclick="changeProductStatus('${p.id}', '${p.status === "sold" ? "active" : "sold"}')">
+  ${p.status === "sold" ? "Weka Inapatikana" : "Weka Imeuzwa"}
+</button>
 
   <button onclick="editMyProduct('${p.id}')">
     Hariri bidhaa
@@ -439,6 +444,26 @@ async function saveProductChanges(productId) {
     alert("Tatizo: " + error.message);
     return;
   }
+
+    async function changeProductStatus(productId, newStatus) {
+  const { error } = await db
+    .from("products")
+    .update({ status: newStatus })
+    .eq("id", productId)
+    .eq("seller_id", currentUser.id);
+
+  if (error) {
+    alert("Tatizo: " + error.message);
+    return;
+  }
+
+  alert(newStatus === "sold"
+    ? "Bidhaa imewekwa kuwa imeuzwa!"
+    : "Bidhaa imerudishwa kuwa inapatikana!");
+
+  await loadMyProducts();
+  await showProducts();
+}
 
   alert("Bidhaa imefutwa kikamilifu!");
 
