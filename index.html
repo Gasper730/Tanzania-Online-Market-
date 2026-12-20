@@ -346,6 +346,9 @@ async function loadMyProducts() {
   <button onclick="editMyProduct('${p.id}')">
     Hariri bidhaa
   </button>
+  <button onclick="deleteMyProduct('${p.id}')">
+  Futa bidhaa
+</button>
 `;
     myProducts.appendChild(item);
   });
@@ -418,6 +421,28 @@ async function saveProductChanges(productId) {
   alert("Bidhaa imehaririwa kikamilifu!");
   document.getElementById("editProductForm").style.display = "none";
   await loadMyProducts();
+}
+
+  async function deleteMyProduct(productId) {
+  const confirmDelete = confirm("Una uhakika unataka kufuta bidhaa hii?");
+
+  if (!confirmDelete) return;
+
+  const { error } = await db
+    .from("products")
+    .delete()
+    .eq("id", productId)
+    .eq("seller_id", currentUser.id);
+
+  if (error) {
+    alert("Tatizo: " + error.message);
+    return;
+  }
+
+  alert("Bidhaa imefutwa kikamilifu!");
+
+  await loadMyProducts();
+  await showProducts();
 }
   async function loadCategories() {
     const { data, error } = await db.from("categories").select("*").order("name");
