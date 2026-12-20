@@ -348,9 +348,10 @@ async function loadMyProducts() {
   ${p.status === "sold" ? "Weka Inapatikana" : "Weka Imeuzwa"}
 </button>
 
-  <button onclick="editMyProduct('${p.id}')">
-    Hariri bidhaa
-  </button>
+ <button onclick="editMyProduct('${p.id}')"
+  style="background-color:orange !important;color:white !important;border:none;">
+  Hariri bidhaa
+</button>
   <button onclick="deleteMyProduct('${p.id}')"
 style="background-color:#e00000 !important;color:white !important;border:none;">
 Futa bidhaa
