@@ -674,7 +674,34 @@ imageCount.style.color = "#666";
   }
 
   startApp();
- async function openProduct(p) {
+ async function shareProduct(productId) {
+  const { data: product, error } = await db
+    .from("products")
+    .select("title")
+    .eq("id", productId)
+    .single();
+
+  if (error || !product) {
+    alert("Imeshindikana kupata bidhaa.");
+    return;
+  }
+
+  const shareData = {
+    title: product.title,
+    text: "Angalia bidhaa hii kwenye Tanzania Online Market (TOM): " + product.title,
+    url: "https://gasper730.github.io/Tanzania-Online-Market-/"
+  };
+
+  if (navigator.share) {
+    await navigator.share(shareData);
+  } else {
+    await navigator.clipboard.writeText(
+      shareData.text + " " + shareData.url
+    );
+    alert("Link imenakiliwa. Unaweza kuituma kwa WhatsApp.");
+  }
+}
+  async function openProduct(p) {
   const details = document.getElementById("productDetails");
    const { data: sellerData, error: sellerError } = await db.rpc(
   "get_seller_contact",
