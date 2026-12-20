@@ -465,11 +465,7 @@ async function saveProductChanges(productId) {
   await showProducts();
 }
 
-  alert("Bidhaa imefutwa kikamilifu!");
-
-  await loadMyProducts();
-  await showProducts();
-}
+ 
   async function loadCategories() {
     const { data, error } = await db.from("categories").select("*").order("name");
 
