@@ -447,9 +447,12 @@ const seller = !sellerError && sellerData?.length
   : null;
 
   details.innerHTML = `
-    <button onclick="document.getElementById('productDetails').classList.add('hidden'); document.getElementById('productList').classList.remove('hidden');">
-      ← Rudi sokoni
-    </button>
+   <button onclick="
+  document.getElementById('productDetails').style.display = 'none';
+  document.getElementById('productList').style.display = 'grid';
+">
+  ← Rudi sokoni
+</button>
 
     <div style="background:white;padding:15px;border-radius:12px;margin-top:15px;">
       <img src="${p.image_url || ''}"
