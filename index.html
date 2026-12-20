@@ -99,6 +99,10 @@
 
     <div id="userArea" class="hidden">
       <p id="welcome"></p>
+      <div id="profileInfo">
+  <p id="profilePhone"></p>
+  <p id="profileRole"></p>
+</div>
       <button class="secondary" onclick="signOut()">Toka kwenye akaunti</button>
     </div>
     <p id="authMessage" class="muted"></p>
@@ -278,6 +282,18 @@ async function verifyEmailOtp() {
     if (currentUser) {
       const name = currentUser.user_metadata?.full_name || currentUser.email;
       document.getElementById("welcome").textContent = "Karibu, " + name;
+      const { data: profile } = await db
+  .from("profiles")
+  .select("full_name, phone, role")
+  .eq("id", currentUser.id)
+  .single();
+
+document.getElementById("profilePhone").textContent =
+  "Simu: " + (profile?.phone || "Haijawekwa");
+
+document.getElementById("profileRole").textContent =
+  "Aina ya akaunti: " +
+  (profile?.role === "seller" ? "Muuzaji" : "Mnunuzi");
     }
   }
 
