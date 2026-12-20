@@ -674,7 +674,7 @@ imageCount.style.color = "#666";
   }
 
   startApp();
- async function shareProduct(productId) {
+async function shareProduct(productId) {
   const { data: product, error } = await db
     .from("products")
     .select("title")
@@ -686,20 +686,29 @@ imageCount.style.color = "#666";
     return;
   }
 
-  const shareData = {
-    title: product.title,
-    text: "Angalia bidhaa hii kwenye Tanzania Online Market (TOM): " + product.title,
-    url: "https://gasper730.github.io/Tanzania-Online-Market-/"
-  };
+  const shareText =
+    "Angalia bidhaa hii kwenye Tanzania Online Market (TOM): " +
+    product.title +
+    "\nhttps://gasper730.github.io/Tanzania-Online-Market-/";
 
-  if (navigator.share) {
-    await navigator.share(shareData);
-  } else {
-    await navigator.clipboard.writeText(
-      shareData.text + " " + shareData.url
-    );
-    alert("Link imenakiliwa. Unaweza kuituma kwa WhatsApp.");
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: product.title,
+        text: shareText
+      });
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareText);
+      alert("Link imenakiliwa. Unaweza kuituma kwa WhatsApp.");
+    } else {
+      window.prompt("Copy link hii:", shareText);
+    }
+  } catch (err) {
+    if (err.name !== "AbortError") {
+      alert("Imeshindikana kushiriki bidhaa.");
+    }
   }
+}
 }
   async function openProduct(p) {
   const details = document.getElementById("productDetails");
