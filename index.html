@@ -417,6 +417,35 @@ async function requestVerification() {
     </div>
   `).join("");
 } 
+ async function reviewVerification(requestId, sellerId, decision) {
+  const { error: requestError } = await db
+    .from("seller_verification_requests")
+    .update({ status: decision })
+    .eq("id", requestId);
+
+  if (requestError) {
+    alert("Imeshindikana: " + requestError.message);
+    return;
+  }
+
+  if (decision === "approved") {
+    const { error: profileError } = await db
+      .from("profiles")
+      .update({ is_verified: true })
+      .eq("id", sellerId);
+
+    if (profileError) {
+      alert("Ombi limekubaliwa lakini uthibitisho haukuhifadhiwa: " + profileError.message);
+      return;
+    }
+  }
+
+  alert(decision === "approved"
+    ? "Muuzaji amethibitishwa!"
+    : "Ombi limekataliwa.");
+
+  await loadVerificationRequests();
+} 
   async function loadMyProducts() {
   const myProducts = document.getElementById("myProducts");
 
