@@ -725,6 +725,20 @@ document.getElementById("adminPanel").scrollIntoView({
 function closeAdminDashboard() {
   document.getElementById("adminPanel").classList.add("hidden");
 } 
+ async function updateReportStatus(reportId, newStatus) {
+  const { error } = await db
+    .from("product_reports")
+    .update({ status: newStatus })
+    .eq("id", reportId);
+
+  if (error) {
+    alert("Imeshindikana kubadilisha hali: " + error.message);
+    return;
+  }
+
+  alert("Hali ya ripoti imebadilishwa!");
+  await openAdminDashboard();
+} 
   async function startApp() {
     await loadUser();
     await loadCategories();
