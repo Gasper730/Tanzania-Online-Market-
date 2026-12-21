@@ -680,6 +680,41 @@ imageCount.style.color = "#666";
     });
   }
 
+ async function openAdminDashboard() {
+  document.getElementById("adminPanel").classList.remove("hidden");
+
+  const reportsBox = document.getElementById("adminReports");
+  reportsBox.innerHTML = "<p>Inapakia ripoti...</p>";
+
+  const { data, error } = await db
+    .from("product_reports")
+    .select("id, product_id, reason, details, status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    reportsBox.textContent = "Imeshindikana kupata ripoti: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    reportsBox.innerHTML = "<p>Hakuna ripoti zilizopokelewa.</p>";
+    return;
+  }
+
+  reportsBox.innerHTML = data.map(report => `
+    <div style="background:white;padding:12px;margin:10px 0;border-radius:8px;">
+      <p><b>ID ya bidhaa:</b> ${report.product_id}</p>
+      <p><b>Sababu:</b> ${report.reason}</p>
+      <p><b>Maelezo:</b> ${report.details || "Hakuna"}</p>
+      <p><b>Hali:</b> ${report.status}</p>
+      <p><b>Tarehe:</b> ${new Date(report.created_at).toLocaleString()}</p>
+    </div>
+  `).join("");
+}
+
+function closeAdminDashboard() {
+  document.getElementById("adminPanel").classList.add("hidden");
+} 
   async function startApp() {
     await loadUser();
     await loadCategories();
