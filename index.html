@@ -686,6 +686,35 @@ imageCount.style.color = "#666";
     return;
   }
 
+   async function submitSellerReview(sellerId) {
+  if (!currentUser) {
+    alert("Ingia kwenye akaunti kwanza ili kutoa tathmini.");
+    return;
+  }
+
+  const rating = Number(document.getElementById("sellerRating").value);
+  const comment = document.getElementById("sellerComment").value.trim();
+
+  const { error } = await db
+    .from("seller_reviews")
+    .insert({
+      seller_id: sellerId,
+      reviewer_id: currentUser.id,
+      rating: rating,
+      comment: comment
+    });
+
+  if (error) {
+    alert(error.code === "23505"
+      ? "Tayari umeshatoa tathmini kwa muuzaji huyu."
+      : "Tathmini haijatumwa: " + error.message);
+    return;
+  }
+
+  alert("Asante! Tathmini yako imetumwa.");
+  window.location.reload();
+}
+
   const shareText =
     "Angalia bidhaa hii kwenye Tanzania Online Market (TOM): " +
     product.title +
@@ -743,6 +772,27 @@ const averageRating = reviewCount
     ⭐ ${averageRating} / 5
   </p>
   <p>Maoni: ${reviewCount}</p>
+  <div style="margin-top:15px;">
+  <h3>Toa tathmini ya muuzaji</h3>
+
+  <label>Chagua nyota (1–5)</label>
+  <select id="sellerRating">
+    <option value="5">⭐⭐⭐⭐⭐ - 5</option>
+    <option value="4">⭐⭐⭐⭐ - 4</option>
+    <option value="3">⭐⭐⭐ - 3</option>
+    <option value="2">⭐⭐ - 2</option>
+    <option value="1">⭐ - 1</option>
+  </select>
+
+  <textarea id="sellerComment"
+    placeholder="Andika maoni yako kuhusu muuzaji..."
+    style="width:100%;padding:10px;margin-top:10px;">
+  </textarea>
+
+  <button onclick="submitSellerReview('${p.seller_id}')">
+    Tuma tathmini
+  </button>
+</div>
 </div>
 
       <h2 style="color:#087b45;">
