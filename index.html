@@ -760,7 +760,7 @@ async function deleteReport(reportId) {
   await openAdminDashboard();
 }  
 function closeAdminDashboard() {
-  document.getElementById("adminPanel").classList.add("hidden");
+document.getElementById("adminPanel").classList.remove("hidden");
 }
    async function openReportedProduct(productId) {
    
