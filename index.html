@@ -344,8 +344,10 @@ document.getElementById("profileRole").textContent =
   profile?.is_verified
     ? 'Muuzaji Amethibitishwa <span style="color:#1877F2;font-size:20px;">✓</span>'
     : "⏳ Bado hajathibitishwa";
-      document.getElementById("requestVerificationBtn").style.display =
-  profile?.role === "seller" && !profile?.is_verified ? "inline-block" : "none";
+     document.getElementById("requestVerificationBtn").style.display =
+  profile?.role === "seller" && profile?.is_verified !== true
+    ? "inline-block"
+    : "none";
       document.getElementById("adminDashboard").classList.toggle("hidden", profile?.role !== "admin");
      await loadMyProducts(); 
     }
