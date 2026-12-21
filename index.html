@@ -700,7 +700,36 @@ imageCount.style.color = "#666";
   }
 }
 
-async function submitSellerReview(sellerId) {
+async function reportProduct(productId) {
+  if (!currentUser) {
+    alert("Ingia kwenye akaunti kwanza ili kuripoti tangazo.");
+    return;
+  }
+
+  const reason = prompt(
+    "Kwa nini unaripoti tangazo?\n1. Utapeli\n2. Bei au taarifa za uongo\n3. Bidhaa iliyopigwa marufuku\n4. Sababu nyingine"
+  );
+
+  if (!reason) return;
+
+  const { error } = await db
+    .from("product_reports")
+    .insert({
+      product_id: productId,
+      reporter_id: currentUser.id,
+      reason: reason
+    });
+
+  if (error) {
+    alert(error.code === "23505"
+      ? "Tayari umeripoti tangazo hili."
+      : "Ripoti haijatumwa: " + error.message);
+    return;
+  }
+
+  alert("Asante! Ripoti yako imetumwa.");
+}
+  async function submitSellerReview(sellerId) {
   if (!currentUser) {
     alert("Ingia kwenye akaunti kwanza ili kutoa tathmini.");
     return;
@@ -814,7 +843,11 @@ const averageRating = reviewCount
 style="background:#0866D9;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
   Shiriki bidhaa
 </button>
-` : '<p>Muuzaji hajaweka namba ya simu.</p>'} 
+` : '<p>Muuzaji hajaweka namba ya simu.</p>'}
+<button type="button" onclick="reportProduct('${p.id}')"
+style="background:#dc2626;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
+  🚩 Ripoti tangazo
+</button>
      
       <hr>
  
