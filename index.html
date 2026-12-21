@@ -763,8 +763,7 @@ async function deleteReport(reportId) {
 function closeAdminDashboard() {
 document.getElementById("adminPanel").classList.remove("hidden");
 }
-   async function openReportedProduct(productId) {
-   
+ async function openReportedProduct(productId) {
   const { data: product, error } = await db
     .from("products")
     .select("*")
@@ -772,14 +771,34 @@ document.getElementById("adminPanel").classList.remove("hidden");
     .single();
 
   if (error || !product) {
-    alert("Tangazo halipatikani. Huenda limefutwa.");
+    alert("Tangazo halipatikani.");
     return;
   }
 
-  document.getElementById("adminPanel").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
 
   await openProduct(product);
-} 
+
+  const details = document.getElementById("productDetails");
+  const adminDetails = document.getElementById("adminProductDetails");
+  const reports = document.getElementById("adminReports");
+
+  adminDetails.innerHTML = details.innerHTML;
+  adminDetails.style.display = "block";
+  details.style.display = "none";
+  reports.style.display = "none";
+
+  adminDetails.querySelector("button").onclick = function() {
+    adminDetails.style.display = "none";
+    reports.style.display = "block";
+    document.getElementById("productList").style.display = "none";
+  };
+
+  adminDetails.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
 
  async function updateReportStatus(reportId, newStatus) {
   const { error } = await db
