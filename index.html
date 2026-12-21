@@ -760,6 +760,22 @@ async function deleteReport(reportId) {
   await openAdminDashboard();
 }  
   function closeAdminDashboard() {
+   async function openReportedProduct(productId) {
+  const { data: product, error } = await db
+    .from("products")
+    .select("*")
+    .eq("id", productId)
+    .single();
+
+  if (error || !product) {
+    alert("Tangazo halipatikani. Huenda limefutwa.");
+    return;
+  }
+
+  document.getElementById("adminPanel").classList.add("hidden");
+
+  await openProduct(product);
+} 
   document.getElementById("adminPanel").classList.add("hidden");
 } 
  async function updateReportStatus(reportId, newStatus) {
