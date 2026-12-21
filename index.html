@@ -673,8 +673,7 @@ imageCount.style.color = "#666";
     });
   }
 
-  startApp();
-async function shareProduct(productId) {
+  startApp();async function shareProduct(productId) {
   const { data: product, error } = await db
     .from("products")
     .select("title")
@@ -697,6 +696,36 @@ async function shareProduct(productId) {
   } catch (err) {
     window.prompt("Copy link hii:", shareText);
   }
+}
+
+async function submitSellerReview(sellerId) {
+  if (!currentUser) {
+    alert("Ingia kwenye akaunti kwanza ili kutoa tathmini.");
+    return;
+  }
+
+  const rating = Number(document.getElementById("sellerRating").value);
+  const comment = document.getElementById("sellerComment").value.trim();
+
+  const { error } = await db
+    .from("seller_reviews")
+    .insert({
+      seller_id: sellerId,
+      reviewer_id: currentUser.id,
+      rating: rating,
+      comment: comment
+    });
+
+  if (error) {
+    alert(error.code === "23505"
+      ? "Tayari umeshatoa tathmini kwa muuzaji huyu."
+      : "Tathmini haijatumwa: " + error.message);
+    return;
+  }
+
+  alert("Asante! Tathmini yako imetumwa.");
+  window.location.reload();
+}
 }
 
 async function submitSellerReview(sellerId) {
