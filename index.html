@@ -777,8 +777,7 @@ async function deleteReport(reportId) {
 
   await openProduct(product);
 } 
-  document.getElementById("adminPanel").classList.add("hidden");
-} 
+
  async function updateReportStatus(reportId, newStatus) {
   const { error } = await db
     .from("product_reports")
