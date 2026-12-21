@@ -727,12 +727,34 @@ document.getElementById("adminPanel").scrollIntoView({
     style="background:green;color:white;">
     Resolved
   </button>
+<button onclick="deleteReport('${report.id}')"
+  style="background:#dc2626;color:white;">
+  Futa Ripoti
+</button>
 </div>
     </div>
   `).join("");
 }
 
-function closeAdminDashboard() {
+
+async function deleteReport(reportId) {
+  const confirmDelete = confirm("Una uhakika unataka kufuta ripoti hii?");
+  if (!confirmDelete) return;
+
+  const { error } = await db
+    .from("product_reports")
+    .delete()
+    .eq("id", reportId);
+
+  if (error) {
+    alert("Imeshindikana kufuta ripoti: " + error.message);
+    return;
+  }
+
+  alert("Ripoti imefutwa.");
+  await openAdminDashboard();
+}  
+  function closeAdminDashboard() {
   document.getElementById("adminPanel").classList.add("hidden");
 } 
  async function updateReportStatus(reportId, newStatus) {
