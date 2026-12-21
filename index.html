@@ -939,10 +939,11 @@ const averageRating = reviewCount
 
   details.innerHTML = `
    <button onclick="
+  document.getElementById('adminProductDetails').style.display = 'none';
+  document.getElementById('adminReports').style.display = 'block';
   document.getElementById('productDetails').style.display = 'none';
-  document.getElementById('productList').style.display = '';
 ">
-  ← Rudi sokoni
+  ← Rudi kwenye ripoti
 </button>
 
     <div style="background:white;padding:15px;border-radius:12px;margin-top:15px;">
