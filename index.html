@@ -340,9 +340,9 @@ document.getElementById("profilePhone").textContent =
 document.getElementById("profileRole").textContent =
   "Aina ya akaunti: " +
   (profile?.role === "seller" ? "Muuzaji" : "Mnunuzi");
-      document.getElementById("verificationStatus").innerHTML =
+    document.getElementById("verificationStatus").innerHTML =
   profile?.is_verified
-    ? "✅ Muuzaji Amethibitishwa"
+    ? 'Muuzaji Amethibitishwa <span style="color:#1877F2;font-size:20px;">✓</span>'
     : "⏳ Bado hajathibitishwa";
       document.getElementById("requestVerificationBtn").style.display =
   profile?.role === "seller" && !profile?.is_verified ? "inline-block" : "none";
