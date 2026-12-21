@@ -344,7 +344,45 @@ document.getElementById("profileRole").textContent =
     }
   }
 
-async function loadMyProducts() {
+async function requestVerification() {
+  if (!currentUser) {
+    alert("Ingia kwenye akaunti kwanza.");
+    return;
+  }
+
+  const msg = document.getElementById("verificationMessage");
+
+  const { data: existing, error: checkError } = await db
+    .from("seller_verification_requests")
+    .select("id, status")
+    .eq("seller_id", currentUser.id)
+    .eq("status", "pending");
+
+  if (checkError) {
+    msg.textContent = "Tatizo: " + checkError.message;
+    return;
+  }
+
+  if (existing && existing.length > 0) {
+    msg.textContent = "Ombi lako tayari linasubiri kukaguliwa.";
+    return;
+  }
+
+  const { error } = await db
+    .from("seller_verification_requests")
+    .insert({
+      seller_id: currentUser.id
+    });
+
+  if (error) {
+    msg.textContent = "Imeshindikana: " + error.message;
+    return;
+  }
+
+  msg.textContent = "Ombi lako limetumwa kwa Admin!";
+  alert("Ombi limetumwa kikamilifu.");
+}
+  async function loadMyProducts() {
   const myProducts = document.getElementById("myProducts");
 
   const { data, error } = await db
