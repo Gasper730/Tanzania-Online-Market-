@@ -709,6 +709,17 @@ const seller = !sellerError && sellerData?.length
   ? sellerData[0]
   : null;
 
+    const { data: reviews } = await db
+  .from("seller_reviews")
+  .select("rating")
+  .eq("seller_id", p.seller_id);
+
+const reviewCount = reviews?.length || 0;
+
+const averageRating = reviewCount
+  ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
+  : "Hakuna tathmini";
+
   details.innerHTML = `
    <button onclick="
   document.getElementById('productDetails').style.display = 'none';
@@ -726,6 +737,13 @@ const seller = !sellerError && sellerData?.length
 </div> 
 
       <h2>${p.title}</h2>
+      <div style="margin:10px 0;padding:10px;background:#f5f5f5;border-radius:8px;">
+  <b>⭐ Tathmini ya Muuzaji</b>
+  <p style="font-size:18px;color:#f5a623;">
+    ⭐ ${averageRating} / 5
+  </p>
+  <p>Maoni: ${reviewCount}</p>
+</div>
 
       <h2 style="color:#087b45;">
         TSh ${Number(p.price).toLocaleString("en-US")}
