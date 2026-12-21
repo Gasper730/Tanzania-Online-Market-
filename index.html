@@ -761,7 +761,14 @@ async function deleteReport(reportId) {
   await openAdminDashboard();
 }  
 function closeAdminDashboard() {
-document.getElementById("adminPanel").classList.remove("hidden");
+  document.getElementById("adminPanel").classList.add("hidden");
+
+  document.getElementById("adminProductDetails").innerHTML = "";
+  document.getElementById("adminProductDetails").style.display = "none";
+
+  document.getElementById("adminReports").style.display = "block";
+  document.getElementById("productDetails").style.display = "none";
+  document.getElementById("productList").style.display = "block";
 }
  async function openReportedProduct(productId) {
   const { data: product, error } = await db
