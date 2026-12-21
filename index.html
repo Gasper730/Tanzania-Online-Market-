@@ -718,6 +718,16 @@ document.getElementById("adminPanel").scrollIntoView({
       <p><b>Maelezo:</b> ${report.details || "Hakuna"}</p>
       <p><b>Hali:</b> ${report.status}</p>
       <p><b>Tarehe:</b> ${new Date(report.created_at).toLocaleString()}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <button onclick="updateReportStatus('${report.id}', 'reviewed')">
+    Reviewed
+  </button>
+
+  <button onclick="updateReportStatus('${report.id}', 'resolved')"
+    style="background:green;color:white;">
+    Resolved
+  </button>
+</div>
     </div>
   `).join("");
 }
