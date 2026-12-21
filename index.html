@@ -339,6 +339,8 @@ document.getElementById("profileRole").textContent =
   profile?.is_verified
     ? "✅ Muuzaji Amethibitishwa"
     : "⏳ Bado hajathibitishwa";
+      document.getElementById("requestVerificationBtn").style.display =
+  profile?.role === "seller" && !profile?.is_verified ? "inline-block" : "none";
       document.getElementById("adminDashboard").classList.toggle("hidden", profile?.role !== "admin");
      await loadMyProducts(); 
     }
