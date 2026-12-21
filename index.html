@@ -763,7 +763,7 @@ function closeAdminDashboard() {
   document.getElementById("adminPanel").classList.add("hidden");
 }
    async function openReportedProduct(productId) {
-     alert("Kitufe kimefanya kazi. ID: " + productId);
+   
   const { data: product, error } = await db
     .from("products")
     .select("*")
