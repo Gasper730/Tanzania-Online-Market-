@@ -778,6 +778,7 @@ document.getElementById("adminPanel").scrollIntoView({
   behavior: "smooth",
   block: "start"
 });
+  await loadVerificationRequests(); 
   const reportsBox = document.getElementById("adminReports");
   reportsBox.innerHTML = "<p>Inapakia ripoti...</p>";
 
