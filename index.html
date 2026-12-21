@@ -770,7 +770,7 @@ function closeAdminDashboard() {
   document.getElementById("productDetails").style.display = "none";
   document.getElementById("productList").style.display = "block";
 }
- async function openReportedProduct(productId) {
+async function openReportedProduct(productId) {
   const { data: product, error } = await db
     .from("products")
     .select("*")
@@ -782,31 +782,30 @@ function closeAdminDashboard() {
     return;
   }
 
-  document.getElementById("adminPanel").classList.remove("hidden");
+  const adminPanel = document.getElementById("adminPanel");
+  const adminDetails = document.getElementById("adminProductDetails");
+  const reports = document.getElementById("adminReports");
+  const productList = document.getElementById("productList");
+
+  adminPanel.classList.remove("hidden");
+
+  const details = document.getElementById("productDetails");
+  details.style.display = "none";
 
   await openProduct(product);
 
-  const details = document.getElementById("productDetails");
-  const adminDetails = document.getElementById("adminProductDetails");
-  const reports = document.getElementById("adminReports");
-
   adminDetails.innerHTML = details.innerHTML;
   adminDetails.style.display = "block";
+
   details.style.display = "none";
   reports.style.display = "none";
-
-  adminDetails.querySelector("button").onclick = function() {
-    adminDetails.style.display = "none";
-    reports.style.display = "block";
-    document.getElementById("productList").style.display = "none";
-  };
+  productList.style.display = "none";
 
   adminDetails.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
 }
-
  async function updateReportStatus(reportId, newStatus) {
   const { error } = await db
     .from("product_reports")
