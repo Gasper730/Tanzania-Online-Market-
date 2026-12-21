@@ -1107,7 +1107,9 @@ const averageRating = reviewCount
       <p><b>Mahali:</b> ${p.location}</p>
       <p><b>Hali:</b> ${p.condition}</p>
      ${seller?.phone ? `
-  <p><b>Muuzaji:</b> ${seller.full_name || 'Muuzaji'}</p>
+<p><b>Muuzaji:</b> ${seller.full_name || 'Muuzaji'}
+${seller.is_verified ? '<span style="color:#1877F2;font-size:20px;font-weight:bold;"> ✓</span>' : ''}
+</p>
   <a href="https://wa.me/${String(seller.phone).replace(/\D/g, '').replace(/^0/, '255')}?text=${encodeURIComponent('Habari, nimevutiwa na bidhaa: ' + p.title)}"
      target="_blank"
      style="display:block;background:#25D366;color:white;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;">
