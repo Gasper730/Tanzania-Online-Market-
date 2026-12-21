@@ -305,6 +305,7 @@ document.getElementById("profilePhone").textContent =
 document.getElementById("profileRole").textContent =
   "Aina ya akaunti: " +
   (profile?.role === "seller" ? "Muuzaji" : "Mnunuzi");
+      document.getElementById("adminDashboard").classList.toggle("hidden", profile?.role !== "admin");
      await loadMyProducts(); 
     }
   }
