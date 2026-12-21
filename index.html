@@ -313,7 +313,7 @@ async function verifyEmailOtp() {
       document.getElementById("welcome").textContent = "Karibu, " + name;
      const { data: profile, error: profileError } = await db
   .from("profiles")
-  .select("full_name, phone, role")
+ .select("full_name, phone, role, is_verified")
   .eq("id", currentUser.id)
   .single();
       if (profileError) {
