@@ -1388,6 +1388,10 @@ async function openProduct(p) {
         </button>
       ` : '<p>Muuzaji hajaweka namba ya simu.</p>'}
 
+    <button type="button" onclick="startConversation('${p.seller_id}')"
+  style="display:block;background:#0866D9;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;font-weight:bold;">
+  💬 Tuma Ujumbe
+</button>  
       <button type="button" onclick="reportProduct('${p.id}')"
         style="background:#dc2626;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
         🚩 Ripoti tangazo
