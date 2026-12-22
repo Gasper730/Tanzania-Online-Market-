@@ -1166,6 +1166,7 @@ async function loadConversations() {
 } 
   async function startApp() {
     await loadUser();
+    await loadConversations();
     await loadCategories();
     await showProducts();
 
