@@ -791,7 +791,7 @@ img.alt = p.title;
       location.textContent = "Mahali: " + p.location;
 
       const condition = document.createElement("p");
-      condition.textContent = "Hali: " + p.condition;
+   condition.textContent = "Hali: " + (p.condition === "new" ? "Mpya" : "Iliyotumika"); 
 card.append(img, title, price, location, condition);
       list.appendChild(card);
     });
