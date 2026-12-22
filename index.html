@@ -269,9 +269,28 @@ onclick="openAdminDashboard()">
   </section>
 <section class="panel" id="messages">
   <h2>Messages</h2>
-  <p>Karibu kwenye ujumbe wako.</p>
-  <div id="conversations">
-    <p>Ujumbe wako utaonekana hapa.</p>
+
+  <div id="conversationList">
+    <p>Mazungumzo yako yataonekana hapa.</p>
+  </div>
+
+  <div id="chatWindow" style="display:none;">
+    <h3 id="chatSellerName">Mazungumzo</h3>
+
+    <div id="chatMessages"
+      style="height:350px;overflow-y:auto;background:#f4f6f8;padding:12px;border-radius:8px;">
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <input id="messageInput"
+        type="text"
+        placeholder="Andika ujumbe..."
+        style="flex:1;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+      <button type="button" id="sendMessageBtn">
+        Tuma
+      </button>
+    </div>
   </div>
 </section>
 </main>
