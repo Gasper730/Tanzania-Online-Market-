@@ -1047,110 +1047,123 @@ async function reportProduct(productId) {
   window.location.reload();
 }
 
-  async function openProduct(p) {
+async function openProduct(p) {
   const details = document.getElementById("productDetails");
-   const { data: sellerData, error: sellerError } = await db.rpc(
-  "get_seller_contact",
-  { seller_uuid: p.seller_id }
-);
 
-const seller = !sellerError && sellerData?.length
-  ? sellerData[0]
-  : null;
+  const { data: sellerData, error: sellerError } = await db.rpc(
+    "get_seller_contact",
+    { seller_uuid: p.seller_id }
+  );
 
-    const { data: reviews } = await db
-  .from("seller_reviews")
-  .select("rating")
-  .eq("seller_id", p.seller_id);
+  const seller = !sellerError && sellerData?.length
+    ? sellerData[0]
+    : null;
 
-const reviewCount = reviews?.length || 0;
+  const { data: reviews } = await db
+    .from("seller_reviews")
+    .select("rating")
+    .eq("seller_id", p.seller_id);
 
-const averageRating = reviewCount
-  ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
-  : "Hakuna tathmini";
+  const reviewCount = reviews?.length || 0;
+
+  const averageRating = reviewCount
+    ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1)
+    : "Hakuna tathmini";
 
   details.innerHTML = `
-  <button onclick="
-  document.getElementById('productDetails').style.display = 'none';
-  document.getElementById('productList').style.display = 'grid';
-  document.getElementById('productList').scrollIntoView({behavior:'smooth'});
-">
-  ← Rudi sokoni
+    <button type="button" onclick="
+      document.getElementById('productDetails').style.display = 'none';
+      document.getElementById('productList').style.display = 'grid';
+      document.getElementById('productList').scrollIntoView({behavior:'smooth'});
+    "
+    style="background:#087b45;color:white;border:none;padding:12px 18px;border-radius:8px;margin-bottom:15px;font-size:15px;font-weight:bold;">
+      ← Rudi Sokoni
+    </button>
 
-    <div style="background:white;padding:15px;border-radius:12px;margin-top:15px;">
-    <div style="display:flex;gap:10px;overflow-x:auto;margin-bottom:15px;">
-  ${(p.image_urls?.length ? p.image_urls : [p.image_url]).filter(Boolean).map(url => `
-    <img src="${url}"
-      style="width:100%;min-width:100%;height:300px;object-fit:contain;background:#f5f5f5;border-radius:10px;">
-  `).join("")}
-</div> 
+    <div style="background:white;padding:15px;border-radius:12px;margin-top:15px;color:#222;">
+
+      <div style="display:flex;gap:10px;overflow-x:auto;margin-bottom:15px;">
+        ${(p.image_urls?.length ? p.image_urls : [p.image_url]).filter(Boolean).map(url => `
+          <img src="${url}"
+            style="width:100%;min-width:100%;height:300px;object-fit:contain;background:#f5f5f5;border-radius:10px;">
+        `).join("")}
+      </div>
 
       <h2>${p.title}</h2>
-      <div style="margin:10px 0;padding:10px;background:#f5f5f5;border-radius:8px;">
-  <b>⭐ Tathmini ya Muuzaji</b>
-  <p style="font-size:18px;color:#f5a623;">
-    ⭐ ${averageRating} / 5
-  </p>
-  <p>Maoni: ${reviewCount}</p>
-  <div style="margin-top:15px;">
-  <h3>Toa tathmini ya muuzaji</h3>
 
-  <label>Chagua nyota (1–5)</label>
-  <select id="sellerRating">
-    <option value="5">⭐⭐⭐⭐⭐ - 5</option>
-    <option value="4">⭐⭐⭐⭐ - 4</option>
-    <option value="3">⭐⭐⭐ - 3</option>
-    <option value="2">⭐⭐ - 2</option>
-    <option value="1">⭐ - 1</option>
-  </select>
+      <div style="margin:10px 0;padding:10px;background:#f5f5f5;border-radius:8px;color:#222;">
+        <b>⭐ Tathmini ya Muuzaji</b>
 
-  <textarea id="sellerComment"
-    placeholder="Andika maoni yako kuhusu muuzaji..."
-    style="width:100%;padding:10px;margin-top:10px;">
-  </textarea>
+        <p style="font-size:18px;color:#f5a623;">
+          ⭐ ${averageRating} / 5
+        </p>
 
-<button type="button" onclick="submitSellerReview('${p.seller_id}')">
-    Tuma tathmini
-  </button>
-</div>
-</div>
+        <p style="color:#333;">Maoni: ${reviewCount}</p>
+
+        <div style="margin-top:15px;color:#222;">
+          <h3 style="color:#222;">Toa tathmini ya muuzaji</h3>
+
+          <label for="sellerRating" style="color:#222;">Chagua nyota (1–5)</label>
+
+          <select id="sellerRating"
+            style="display:block;width:100%;padding:12px;margin-top:6px;background:white;color:#222;border:1px solid #ccc;border-radius:6px;">
+            <option value="5">⭐⭐⭐⭐⭐ - 5</option>
+            <option value="4">⭐⭐⭐⭐ - 4</option>
+            <option value="3">⭐⭐⭐ - 3</option>
+            <option value="2">⭐⭐ - 2</option>
+            <option value="1">⭐ - 1</option>
+          </select>
+
+          <textarea id="sellerComment"
+            placeholder="Andika maoni yako kuhusu muuzaji..."
+            style="width:100%;box-sizing:border-box;padding:12px;margin-top:10px;background:white;color:#222;border:1px solid #ccc;border-radius:6px;min-height:100px;">
+          </textarea>
+
+          <button type="button" onclick="submitSellerReview('${p.seller_id}')"
+            style="background:#087b45;color:white;border:none;padding:12px;width:100%;border-radius:8px;margin-top:10px;font-weight:bold;">
+            Tuma tathmini
+          </button>
+        </div>
+      </div>
 
       <h2 style="color:#087b45;">
         TSh ${Number(p.price).toLocaleString("en-US")}
       </h2>
 
       <p><b>Mahali:</b> ${p.location}</p>
-  <p><b>Hali:</b> ${p.condition === "new" ? "Mpya" : "Iliyotumika"}</p>
-     ${seller?.phone ? `
-<p><b>Muuzaji:</b> ${seller.full_name || 'Muuzaji'}
-${seller.is_verified ? '<span style="color:#1877F2;font-size:20px;font-weight:bold;"> ✓</span>' : ''}
-</p>
-  <a href="https://wa.me/${String(seller.phone).replace(/\D/g, '').replace(/^0/, '255')}?text=${encodeURIComponent('Habari, nimevutiwa na bidhaa: ' + p.title)}"
-     target="_blank"
-     style="display:block;background:#25D366;color:white;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;">
-    Wasiliana na Muuzaji WhatsApp
-  </a>
- <button onclick="shareProduct('${p.id}')"
-style="background:#0866D9;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
-  Shiriki bidhaa
-</button>
-` : '<p>Muuzaji hajaweka namba ya simu.</p>'}
-<button type="button" onclick="reportProduct('${p.id}')"
-style="background:#dc2626;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
-  🚩 Ripoti tangazo
-</button>
-     
+      <p><b>Hali:</b> ${p.condition === "new" ? "Mpya" : "Iliyotumika"}</p>
+
+      ${seller?.phone ? `
+        <p><b>Muuzaji:</b> ${seller.full_name || 'Muuzaji'}
+        ${seller.is_verified ? '<span style="color:#1877F2;font-size:20px;font-weight:bold;"> ✓</span>' : ''}
+        </p>
+
+        <a href="https://wa.me/${String(seller.phone).replace(/\D/g, '').replace(/^0/, '255')}?text=${encodeURIComponent('Habari, nimevutiwa na bidhaa: ' + p.title)}"
+          target="_blank"
+          style="display:block;background:#25D366;color:white;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;">
+          Wasiliana na Muuzaji WhatsApp
+        </a>
+
+        <button onclick="shareProduct('${p.id}')"
+          style="background:#0866D9;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
+          Shiriki bidhaa
+        </button>
+      ` : '<p>Muuzaji hajaweka namba ya simu.</p>'}
+
+      <button type="button" onclick="reportProduct('${p.id}')"
+        style="background:#dc2626;color:white;border:none;padding:14px;width:100%;border-radius:8px;margin-top:10px;">
+        🚩 Ripoti tangazo
+      </button>
+
       <hr>
- 
+
       <h3>Maelezo ya bidhaa</h3>
       <p>${p.description || 'Hakuna maelezo yaliyowekwa.'}</p>
+
     </div>
   `;
 
-document.getElementById("productList").style.display = "none";
-details.classList.remove("hidden");
-details.style.display = "block";
+  document.getElementById("productList").style.display = "none";
+  details.classList.remove("hidden");
+  details.style.display = "block";
 }
-</script>
-</body>
-</html>
