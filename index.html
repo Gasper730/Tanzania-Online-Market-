@@ -1046,6 +1046,124 @@ async function openReportedProduct(productId) {
   alert("Hali ya ripoti imebadilishwa!");
   await openAdminDashboard();
 } 
+async function loadConversations() {
+  const list = document.getElementById("conversationList");
+
+  if (!currentUser) {
+    list.innerHTML = "<p>Ingia kwenye akaunti kuona ujumbe wako.</p>";
+    return;
+  }
+
+  list.innerHTML = "<p>Inapakia mazungumzo...</p>";
+
+  const { data, error } = await db
+    .from("conversations")
+    .select("*")
+    .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+    .order("updated_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Imeshindwa kupakia ujumbe: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "<p>Bado huna mazungumzo.</p>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(conversation => {
+    const otherUserId =
+      conversation.buyer_id === currentUser.id
+        ? conversation.seller_id
+        : conversation.buyer_id;
+
+    const item = document.createElement("button");
+    item.type = "button";
+    item.textContent = "Mazungumzo na " + otherUserId;
+    item.style.cssText =
+      "display:block;width:100%;padding:15px;margin-bottom:8px;text-align:left;border:1px solid #ddd;border-radius:8px;background:white;";
+
+    item.onclick = () => openConversation(conversation.id);
+
+    list.appendChild(item);
+  });
+}
+  async function openConversation(conversationId) {
+  activeConversationId = conversationId;
+
+  const { data: conversation, error } = await db
+    .from("conversations")
+    .select("*")
+    .eq("id", conversationId)
+    .single();
+
+  if (error || !conversation) {
+    alert("Imeshindwa kufungua mazungumzo.");
+    return;
+  }
+
+  const { data: messages, error: messageError } = await db
+    .from("messages")
+    .select("*")
+    .eq("conversation_id", conversationId)
+    .order("created_at", { ascending: true });
+
+  if (messageError) {
+    alert("Imeshindwa kupakia ujumbe.");
+    return;
+  }
+
+  document.getElementById("conversationList").style.display = "none";
+  document.getElementById("chatWindow").style.display = "block";
+
+  const chat = document.getElementById("chatMessages");
+  chat.innerHTML = "";
+
+  messages.forEach(message => {
+    const bubble = document.createElement("p");
+
+    bubble.textContent =
+      (message.sender_id === currentUser.id ? "Wewe: " : "Mwingine: ") +
+      message.content;
+
+    bubble.style.cssText =
+      "padding:10px;margin:8px 0;background:white;border-radius:8px;";
+
+    chat.appendChild(bubble);
+  });
+
+  chat.scrollTop = chat.scrollHeight;
+}
+ async function sendMessage() {
+  if (!currentUser || !activeConversationId) {
+    alert("Fungua mazungumzo kwanza.");
+    return;
+  }
+
+  const input = document.getElementById("messageInput");
+  const content = input.value.trim();
+
+  if (!content) return;
+
+  const { error } = await db
+    .from("messages")
+    .insert({
+      conversation_id: activeConversationId,
+      sender_id: currentUser.id,
+      content: content
+    });
+
+  if (error) {
+    alert("Ujumbe haukutumwa: " + error.message);
+    return;
+  }
+
+  input.value = "";
+  await openConversation(activeConversationId);
+} 
   async function startApp() {
     await loadUser();
     await loadCategories();
