@@ -773,8 +773,7 @@ image_urls: imageUrls,
   const selectedCategory = document.getElementById("categoryFilter").value;
 const matchesCategory =
   !selectedCategory ||
-  (p.categories?.name || "").toLowerCase() === selectedCategory.toLowerCase();
-
+  (p.categories?.name || "").toLowerCase().includes(selectedCategory.toLowerCase());
   return matchesSearch && matchesCategory;
 }); 
 
