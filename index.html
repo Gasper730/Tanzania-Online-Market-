@@ -1070,8 +1070,13 @@ const averageRating = reviewCount
   : "Hakuna tathmini";
 
   details.innerHTML = `
-   <button onclick="
-  document.getElementById('adminProductDetails').style.display = 'none';
+  <button onclick="
+  document.getElementById('productDetails').style.display = 'none';
+  document.getElementById('productList').style.display = 'grid';
+  document.getElementById('productList').scrollIntoView({behavior:'smooth'});
+">
+  ← Rudi sokoni
+</button> 
   document.getElementById('adminReports').style.display = 'block';
   document.getElementById('productDetails').style.display = 'none';
 ">
