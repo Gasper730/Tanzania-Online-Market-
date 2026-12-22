@@ -1164,6 +1164,31 @@ async function loadConversations() {
   input.value = "";
   await openConversation(activeConversationId);
 } 
+async function startConversation(sellerId) {
+  if (!currentUser) {
+    alert("Ingia kwenye akaunti kwanza.");
+    return;
+  }
+
+  const { data: conversationId, error } = await db.rpc(
+    "get_or_create_conversation",
+    { p_seller_id: sellerId }
+  );
+
+  if (error) {
+    alert("Imeshindwa kuanzisha mazungumzo: " + error.message);
+    return;
+  }
+
+  activeConversationId = conversationId;
+
+  document.getElementById("messages").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  await loadConversations();
+  await openConversation(conversationId);
+}  
   async function startApp() {
     await loadUser();
     await loadConversations();
