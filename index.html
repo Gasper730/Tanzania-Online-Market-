@@ -1076,12 +1076,7 @@ const averageRating = reviewCount
   document.getElementById('productList').scrollIntoView({behavior:'smooth'});
 ">
   ← Rudi sokoni
-<button onclick="
-  document.getElementById('adminReports').style.display = 'block';
-  document.getElementById('productDetails').style.display = 'none';
-">
-  ← Rudi kwenye ripoti
-</button>
+
     <div style="background:white;padding:15px;border-radius:12px;margin-top:15px;">
     <div style="display:flex;gap:10px;overflow-x:auto;margin-bottom:15px;">
   ${(p.image_urls?.length ? p.image_urls : [p.image_url]).filter(Boolean).map(url => `
