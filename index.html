@@ -764,9 +764,11 @@ image_urls: imageUrls,
 
     list.innerHTML = "";
   const filtered = data.filter(p => {
-  const matchesSearch =
-    (p.title || "").toLowerCase().includes(search) ||
-    (p.location || "").toLowerCase().includes(search);
+ const matchesSearch =
+  (p.title || "").toLowerCase().includes(search) ||
+  (p.location || "").toLowerCase().includes(search) ||
+  (p.description || "").toLowerCase().includes(search) ||
+  (p.categories?.name || "").toLowerCase().includes(search);
 
   const selectedCategory = document.getElementById("categoryFilter").value;
 const matchesCategory =
