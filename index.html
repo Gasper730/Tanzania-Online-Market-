@@ -307,24 +307,37 @@ async function verifyEmailOtp() {
 
   msg.textContent = "OTP mpya imetumwa kwenye email yako.";
 }
-  async function signIn() {
-    alert("Kitufe cha kuingia kimefanya kazi");
+async function signIn() {
+  alert("1. Function imefika");
+
+  try {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
     const msg = document.getElementById("authMessage");
 
+    alert("2. Imepata taarifa");
+
     msg.textContent = "Inaingia...";
 
-    const { error } = await db.auth.signInWithPassword({
-      email, password
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
     });
 
     if (error) {
+      alert("Hitilafu: " + error.message);
       msg.textContent = error.message;
-    } else {
-      msg.textContent = "Umeingia kikamilifu!";
-      await loadUser();
+      return;
     }
+
+    alert("3. Umeingia kikamilifu!");
+    msg.textContent = "Umeingia kikamilifu!";
+    await loadUser();
+
+  } catch (err) {
+    alert("Hitilafu: " + err.message);
+  }
+}
   }
 
   async function signOut() {
