@@ -159,7 +159,25 @@ onclick="openAdminDashboard()">
 ">
   + Weka Bidhaa
 </button> 
-<div id="editProductForm" style="display:none;background:white;padding:15px;border-radius:10px;margin-bottom:15px;"></div>
+<section class="panel" style="display:none;" id="sell">
+    <h2>Weka bidhaa yako sokoni</h2>
+    <input id="productTitle" placeholder="Jina la bidhaa">
+    <textarea id="description" placeholder="Maelezo ya bidhaa"></textarea>
+    <input id="price" type="number" placeholder="Bei kwa TSh">
+    <input id="location" placeholder="Mahali ulipo, mfano Dar es Salaam">
+    <select id="category">
+      <option value="">Chagua kundi la bidhaa</option>
+    </select>
+    <select id="condition">
+      <option value="new">Mpya</option>
+      <option value="used">Used - Iliyotumika</option>
+    </select>
+    <label>Picha ya bidhaa</label>
+    <input id="productImage" type="file" accept="image/*" multiple>
+    <button onclick="addProduct()">Weka bidhaa sokoni</button>
+    <p id="productMessage" class="muted"></p>
+</section>
+      <div id="editProductForm" style="display:none;background:white;padding:15px;border-radius:10px;margin-bottom:15px;"></div>
       <div id="myProducts">
   <p>Inapakia bidhaa zako...</p>
 </div>
