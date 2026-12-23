@@ -1201,10 +1201,9 @@ messages.forEach(message => {
    listenForMessages(conversationId); 
 }
  function listenForMessages(conversationId) {
-  if (messageChannel) {
-    db.removeChannel(messageChannel);
-    messageChannel = null;
-  }
+ if (messageChannel) {
+  return;
+}
 
   messageChannel = db
     .channel("chat-" + conversationId)
