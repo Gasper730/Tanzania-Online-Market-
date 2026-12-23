@@ -1201,10 +1201,20 @@ messages.forEach(message => {
   chat.scrollTop = chat.scrollHeight;
    listenForMessages(conversationId); 
 }
- function listenForMessages(conversationId) {
- if (messageChannel) {
-  return;
-}
+function listenForMessages(conversationId) {
+  if (
+    messageChannel &&
+    messageChannelConversationId === conversationId
+  ) {
+    return;
+  }
+
+  if (messageChannel) {
+    db.removeChannel(messageChannel);
+    messageChannel = null;
+  }
+
+  messageChannelConversationId = conversationId;
 
   messageChannel = db
     .channel("chat-" + conversationId)
