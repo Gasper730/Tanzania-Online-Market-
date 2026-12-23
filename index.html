@@ -1148,18 +1148,33 @@ document.getElementById("messageInput").focus();
   const chat = document.getElementById("chatMessages");
   chat.innerHTML = "";
 
-  messages.forEach(message => {
-    const bubble = document.createElement("p");
+messages.forEach(message => {
+  const bubble = document.createElement("div");
 
-    bubble.textContent =
-      (message.sender_id === currentUser.id ? "Wewe: " : "Mwingine: ") +
-      message.content;
+  bubble.style.cssText =
+    "padding:10px;margin:8px 0;background:" +
+    (message.sender_id === currentUser.id ? "#d9fdd3" : "white") +
+    ";border-radius:8px;";
 
-    bubble.style.cssText =
-      "padding:10px;margin:8px 0;background:white;border-radius:8px;";
+  const text = document.createElement("p");
+  text.textContent =
+    (message.sender_id === currentUser.id ? "Wewe: " : "Mwingine: ") +
+    message.content;
 
-    chat.appendChild(bubble);
-  });
+  text.style.cssText = "margin:0;color:#111;";
+
+  bubble.appendChild(text);
+
+  if (message.sender_id === currentUser.id) {
+    const status = document.createElement("small");
+    status.textContent = "✓ Imetumwa";
+    status.style.cssText =
+      "display:block;text-align:right;color:#1877F2;margin-top:5px;";
+    bubble.appendChild(status);
+  }
+
+  chat.appendChild(bubble);
+});
 
   chat.scrollTop = chat.scrollHeight;
 }
