@@ -1118,6 +1118,9 @@ async function loadConversations() {
 
   document.getElementById("conversationList").style.display = "none";
   document.getElementById("chatWindow").style.display = "block";
+document.getElementById("messageInput").disabled = false;
+document.getElementById("messageInput").readOnly = false;
+document.getElementById("messageInput").focus();
 
   const chat = document.getElementById("chatMessages");
   chat.innerHTML = "";
