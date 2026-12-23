@@ -1256,9 +1256,12 @@ async function startConversation(sellerId) {
     await loadCategories();
     await showProducts();
 
-    db.auth.onAuthStateChange(() => {
-      loadUser();
-    });
+  db.auth.onAuthStateChange(() => {
+  setTimeout(async () => {
+    await loadUser();
+    await loadConversations();
+  }, 0);
+});
   }
 
   startApp();
