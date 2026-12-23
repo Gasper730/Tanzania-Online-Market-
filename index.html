@@ -1101,10 +1101,10 @@ async function loadConversations() {
       : conversation.buyer_id
   );
 
-  const { data: profiles, error: profileError } = await db
-    .from("profiles")
-    .select("id, full_name")
-    .in("id", otherUserIds);
+const { data: profiles, error: profileError } = await db.rpc(
+  "get_chat_profiles",
+  { p_user_ids: otherUserIds }
+); 
 
   if (profileError) {
     list.textContent = "Imeshindwa kupata majina: " + profileError.message;
