@@ -1198,6 +1198,7 @@ messages.forEach(message => {
 });
 
   chat.scrollTop = chat.scrollHeight;
+   listenForMessages(conversationId); 
 }
  function listenForMessages(conversationId) {
   if (messageChannel) {
