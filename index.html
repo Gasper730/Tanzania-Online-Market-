@@ -1095,6 +1095,22 @@ async function loadConversations() {
     return;
   }
 
+  const otherUserIds = data.map(conversation =>
+    conversation.buyer_id === currentUser.id
+      ? conversation.seller_id
+      : conversation.buyer_id
+  );
+
+  const { data: profiles, error: profileError } = await db
+    .from("profiles")
+    .select("id, full_name")
+    .in("id", otherUserIds);
+
+  if (profileError) {
+    list.textContent = "Imeshindwa kupata majina: " + profileError.message;
+    return;
+  }
+
   list.innerHTML = "";
 
   data.forEach(conversation => {
@@ -1103,11 +1119,15 @@ async function loadConversations() {
         ? conversation.seller_id
         : conversation.buyer_id;
 
+    const profile = profiles.find(p => p.id === otherUserId);
+    const name = profile?.full_name || "Mtumiaji";
+
     const item = document.createElement("button");
     item.type = "button";
-    item.textContent = "Mazungumzo na " + otherUserId;
+    item.textContent = "Mazungumzo na " + name;
+
     item.style.cssText =
-      "display:block;width:100%;padding:15px;margin-bottom:8px;text-align:left;border:1px solid #ddd;border-radius:8px;background:white;";
+      "display:block;width:100%;padding:15px;margin-bottom:8px;text-align:left;border:1px solid #ddd;border-radius:8px;background:white;color:#111;";
 
     item.onclick = () => openConversation(conversation.id);
 
