@@ -1199,6 +1199,30 @@ messages.forEach(message => {
 
   chat.scrollTop = chat.scrollHeight;
 }
+ function listenForMessages(conversationId) {
+  if (messageChannel) {
+    db.removeChannel(messageChannel);
+    messageChannel = null;
+  }
+
+  messageChannel = db
+    .channel("chat-" + conversationId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages",
+        filter: "conversation_id=eq." + conversationId
+      },
+      async () => {
+        if (activeConversationId === conversationId) {
+          await openConversation(conversationId);
+        }
+      }
+    )
+    .subscribe();
+} 
  async function sendMessage() {
   if (!currentUser || !activeConversationId) {
     alert("Fungua mazungumzo kwanza.");
